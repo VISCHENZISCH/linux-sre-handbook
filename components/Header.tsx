@@ -52,9 +52,11 @@ export function Header() {
             <MenuDomaines ici={ici} />
           </details>
           {liens.map(([u, t]) => <Link key={u} href={u} aria-current={ici(u) ? "page" : undefined}>{t}</Link>)}
+          {/* Sur mobile, la seule entrée vers la recherche : elle ferme le menu et ouvre la fenêtre */}
+          <span className="menu-recherche" onClick={fermer}><BoutonRecherche className="icone" label="Rechercher"><Loupe /></BoutonRecherche></span>
         </nav>
         <div className="outils">
-          <BoutonRecherche className="bouton petit loupe" label="Rechercher"><Loupe /><span>Rechercher</span></BoutonRecherche>
+          <BoutonRecherche className="bouton petit loupe" label="Rechercher">Rechercher</BoutonRecherche>
           <button type="button" className="icone burger" aria-label={menu ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={menu} aria-controls="menu" onClick={basculer}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d={menu ? "M7 7l10 10M17 7 7 17" : "M5.6 7.2h0M10.2 7.2h8.4M5.6 12h0M10.2 12h8.4M5.6 16.8h0M10.2 16.8h8.4"} /></svg>
           </button>

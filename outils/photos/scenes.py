@@ -62,6 +62,11 @@ def image(n,f,rug=.5,emi=0,uv=True,met=None,relief=None,ech=1,vernis=0):
     if relief: bu=N.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.5; bu.inputs['Distance'].default_value=.004; L.new(im(relief,True).outputs[0],bu.inputs['Height']); L.new(bu.outputs[0],b.inputs['Normal'])
     return m
 cache={}
+def fige(me,typ,**reglages): # applique le modificateur une fois : les copies partagent le maillage, sinon Cycles le duplique
+    o=lien(bpy.data.objects.new('tmp',me)); m=o.modifiers.new('m',typ)
+    for a,v in reglages.items(): setattr(m,a,v)
+    dg=bpy.context.evaluated_depsgraph_get(); n=bpy.data.meshes.new_from_object(o.evaluated_get(dg),preserve_all_data_layers=True,depsgraph=dg)
+    bpy.data.objects.remove(o); bpy.data.meshes.remove(me); return n
 def boite(t,p,m,bis=.02,parent=None,rot=None,seg=3):
     k=(tuple(round(x,4) for x in t),bis,m.name,seg)
     if k not in cache:
@@ -69,9 +74,8 @@ def boite(t,p,m,bis=.02,parent=None,rot=None,seg=3):
         for v in bm.verts: v.co=Vector((v.co.x*t[0],v.co.y*t[1],v.co.z*t[2]))
         if bis: bmesh.ops.bevel(bm,geom=bm.edges[:],offset=min(bis,min(t)*.49),segments=seg,profile=.5,affect='EDGES')
         for f in bm.faces: f.smooth=True
-        bm.to_mesh(me); bm.free(); me.materials.append(m); cache[k]=me
+        bm.to_mesh(me); bm.free(); me.materials.append(m); cache[k]=fige(me,'WEIGHTED_NORMAL',keep_sharp=True) if bis else me
     o=bpy.data.objects.new('b',cache[k]); o.location=p
-    if bis: o.modifiers.new('n','WEIGHTED_NORMAL').keep_sharp=True
     if rot: o.rotation_euler=rot
     return lien(o,parent)
 def cyl(r,h,p,m,parent=None,rot=None,bis=.01,n=48,r2=None):
@@ -116,8 +120,8 @@ def grille(l,h,p,m,parent,pas=.062,r=.022): # tôle perforée : vrais trous hexa
                 for q in range(n): a=math.pi/6+q*math.pi/3; V.append((cx+R*math.cos(a),0,cz+R*math.sin(a)))
                 for q in range(n): a=math.pi/6+q*math.pi/3; V.append((cx+r*1.13*math.cos(a),0,cz+r*1.13*math.sin(a)))
                 F+=[(b+q,b+(q+1)%n,b+n+(q+1)%n,b+n+q) for q in range(n)]
-        me=bpy.data.meshes.new('g'); me.from_pydata(V,[],F); me.materials.append(m); cache[k]=me
-    o=bpy.data.objects.new('g',cache[k]); o.location=p; o.modifiers.new('s','SOLIDIFY').thickness=.012; return lien(o,parent)
+        me=bpy.data.meshes.new('g'); me.from_pydata(V,[],F); me.materials.append(m); cache[k]=fige(me,'SOLIDIFY',thickness=.012)
+    o=bpy.data.objects.new('g',cache[k]); o.location=p; return lien(o,parent)
 
 noir=mat('noir',(.022,.022,.024),0,.46,.1,220,.12); acier=mat('acier',(.56,.57,.58),1,.27,0,1,.07,(1.5,90,90)); chrome=mat('chrome',(.72,.72,.73),1,.09,0,1,.06)
 gris=mat('gris',(.30,.31,.32),.9,.36,.08,260); blanc=mat('blanc',(.74,.74,.735),0,.38,.05,260); sombre=mat('sombre',(.045,.046,.049),.2,.46,.12,260,.12); vide_m=mat('trou',(.002,.002,.002),0,.8,0,1,0)

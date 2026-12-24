@@ -126,7 +126,7 @@ code, pre, kbd { font-variant-ligatures: none; font-family: var(--f-code), monos
 .icone { width: 40px; height: 40px; display: grid; place-items: center; background: none; border: 0; border-radius: var(--r-petit); }
 .icone:hover { background: var(--survol); }
 .icone svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.burger, .bouton.deplier, .loupe svg { display: none; }
+.burger, .bouton.deplier, .menu-recherche { display: none; }
 
 .bouton { display: inline-block; background: var(--plein); color: var(--sur-plein); border: 0; border-radius: var(--r-petit); padding: 13px 22px; font-weight: 650; line-height: 1.4; text-decoration: none; transition: background 0.15s; }
 .bouton:hover { background: var(--plein-survol); }
@@ -519,12 +519,8 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
   body { font-size: 1.03rem; }
   .entete-ligne { min-height: var(--entete); gap: 8px; }
   .outils { gap: 2px; }
-  .logo { width: min(200px, 100vw - 148px); }
-  .loupe { width: 44px; height: 44px; padding: 0 !important; display: grid; place-items: center; background: none; border: 0; color: inherit; }
-  .loupe:hover { background: var(--survol); }
-  .loupe span { display: none; }
-  .filtres .champ, .recherche-accueil .champ { max-width: none; }
-  .loupe svg { display: block; width: 23px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+  .logo { width: 200px; }
+  .filtres .champ { max-width: none; }
 
   :is(.cartes, .refs) > li, .jargon > div { padding: 18px 0 22px 24px; }
 
@@ -568,6 +564,11 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
   /* Le menu : domaines et technologies sur deux colonnes, puis les pages */
   .nav.ouvert { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; position: absolute; inset: 100% 0 auto; max-height: calc(100dvh - var(--entete)); overflow-y: auto; overscroll-behavior: contain; padding: 14px 20px calc(16px + env(safe-area-inset-bottom)); background: var(--fond); border-bottom: 1px solid var(--ligne); box-shadow: 0 18px 30px -12px rgb(0 0 0 / 0.28); }
   .nav.ouvert .deroulant { grid-column: 1 / -1; }
+  /* La recherche passe dans le menu, sur la ligne du premier titre : rien dans la barre ni sur l'accueil */
+  .loupe, .recherche-accueil { display: none; }
+  .nav.ouvert .menu-recherche { display: block; position: absolute; top: 6px; right: 10px; }
+  .menu-recherche .icone { width: 44px; height: 44px; }
+  .menu-recherche svg { width: 24px; stroke-width: 2.4; }
   .nav.ouvert > a { padding: 9px 0; border-radius: 0; }
   .nav summary, .panneau .panneau-plus, .panneau .panneau-cadre, .panneau-domaines small { display: none; }
   .panneau { position: static; max-height: none; overflow: visible; border: 0; box-shadow: none; }
@@ -659,11 +660,9 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
   .volets, .choix, .messages ul, .fiche-grille aside nav { margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
   .nav.ouvert { padding-inline: 16px; }
 
-  .logo { width: min(190px, 100vw - 142px); }
+  .logo { width: 190px; }
   .pied .logo { width: 200px; }
-  .icone, .loupe, .copier { width: 40px; height: 40px; }
-  .loupe { width: 44px; height: 44px; }
-  .loupe svg { width: 23px; }
+  .icone, .copier { width: 40px; height: 40px; }
   .outils { gap: 6px; }
   .burger { width: 40px; height: 40px; }
   .copier { width: 36px; height: 36px; }
