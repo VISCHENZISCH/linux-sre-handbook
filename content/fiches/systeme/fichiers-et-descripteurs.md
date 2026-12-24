@@ -1,3 +1,5 @@
+Fichier, socket, terminal, tube : pour ton programme, ce sont tous des numéros. Cette idée simple explique beaucoup de pannes.
+
 ## Tout est descripteur
 
 Un descripteur de fichier est un petit entier qui désigne une ressource ouverte : fichier, socket, tube, terminal.

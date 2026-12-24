@@ -1,3 +1,5 @@
+Un programme à plusieurs threads peut marcher mille fois et casser la mille et unième. Ce n'est pas de la malchance.
+
 ## Processus ou thread ?
 
 | | Processus | Threads |

@@ -1,3 +1,5 @@
+Un SIEM ne détecte rien tout seul. Il répond aux questions que tu lui poses, et une règle est une question posée en continu.
+
 ## Ce que fait un SIEM
 
 Un SIEM collecte les journaux, les met au même format, les relie entre eux et alerte. Exemples : Splunk, Microsoft Sentinel, Elastic, Wazuh.

@@ -5,7 +5,7 @@
   "liens": [
    {
     "titre": "Linux Journey",
-    "desc": "Parcours progressif et gratuit : ligne de commande, permissions, processus, réseau.",
+    "desc": "Parcours progressif et gratuit : ligne de commande, permissions, processus, réseau.",
     "type": "Tutoriel",
     "url": "https://linuxjourney.com/"
    },
@@ -23,7 +23,7 @@
    },
    {
     "titre": "Documentation du noyau Linux",
-    "desc": "Référence officielle du kernel : sysctl, cgroups, ordonnanceur, mémoire.",
+    "desc": "Référence officielle du kernel : sysctl, cgroups, ordonnanceur, mémoire.",
     "type": "Doc officielle",
     "url": "https://www.kernel.org/doc/html/latest/"
    },
@@ -41,7 +41,7 @@
   "liens": [
    {
     "titre": "Docker - Get Started",
-    "desc": "Documentation officielle : concepts, premier conteneur, Compose.",
+    "desc": "Documentation officielle : concepts, premier conteneur, Compose.",
     "type": "Doc officielle",
     "url": "https://docs.docker.com/get-started"
    },
@@ -65,7 +65,7 @@
    },
    {
     "titre": "Hadolint",
-    "desc": "Linter Dockerfile : détecte les mauvaises pratiques avant le build.",
+    "desc": "Linter Dockerfile : détecte les mauvaises pratiques avant le build.",
     "type": "Outil",
     "url": "https://github.com/hadolint/hadolint"
    },
@@ -83,7 +83,7 @@
   "liens": [
    {
     "titre": "Tutoriels officiels Kubernetes",
-    "desc": "Parcours pas à pas : déploiement, Services, configuration, stateful.",
+    "desc": "Parcours pas à pas : déploiement, Services, configuration, stateful.",
     "type": "Doc officielle",
     "url": "https://kubernetes.io/docs/tutorials/"
    },
@@ -113,7 +113,7 @@
    },
    {
     "titre": "Checkov",
-    "desc": "Scan de l'Infrastructure as Code : Kubernetes, Terraform, Helm.",
+    "desc": "Scan de l'Infrastructure as Code : Kubernetes, Terraform, Helm.",
     "type": "Outil",
     "url": "https://www.checkov.io/"
    }
@@ -263,7 +263,7 @@
    },
    {
     "titre": "Documentation Wazuh",
-    "desc": "SIEM / XDR open source : agents, règles, conformité.",
+    "desc": "SIEM / XDR open source : agents, règles, conformité.",
     "type": "Doc officielle",
     "url": "https://documentation.wazuh.com/"
    }
@@ -281,7 +281,7 @@
    },
    {
     "titre": "Operating Systems: Three Easy Pieces",
-    "desc": "Livre gratuit : virtualisation, concurrence et persistance, expliquées clairement.",
+    "desc": "Livre gratuit : virtualisation, concurrence et persistance, expliquées clairement.",
     "type": "Guide",
     "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
    },

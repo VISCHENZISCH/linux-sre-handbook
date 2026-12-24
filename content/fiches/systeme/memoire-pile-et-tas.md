@@ -1,3 +1,5 @@
+En C, la mémoire ne te prévient pas quand tu te trompes. Heureusement, les outils le font très bien.
+
 ## La mémoire d'un processus
 
 | Zone | Contenu | Durée de vie |

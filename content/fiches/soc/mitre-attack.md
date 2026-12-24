@@ -1,3 +1,5 @@
+La matrice impressionne au premier regard. Prends-la comme un dictionnaire : on l'ouvre quand on cherche un mot.
+
 ## À quoi sert ATT&CK
 
 MITRE ATT&CK catalogue ce que font réellement les attaquants. Il donne un vocabulaire commun : « T1059.001 » veut dire la même chose dans tous les SOC.

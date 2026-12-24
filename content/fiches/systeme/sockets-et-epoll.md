@@ -1,3 +1,5 @@
+« Ça marchait sur ma machine. » Avec le réseau, la raison est presque toujours l'une de celles qui suivent.
+
 ## La vie d'une connexion TCP
 
 | Serveur | Client |

@@ -1,3 +1,5 @@
+Un signal, c'est une tape sur l'épaule du programme. Certains se retournent, d'autres tombent.
+
 ## Les signaux utiles
 
 | Signal | Numéro (x86, ARM) | Effet habituel | Interceptable |

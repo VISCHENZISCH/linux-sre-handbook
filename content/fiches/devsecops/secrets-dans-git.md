@@ -1,3 +1,5 @@
+Ça arrive à tout le monde, même aux gens prudents. Ce qui compte, c'est l'ordre de tes gestes dans les minutes qui suivent.
+
 ## J'ai poussé un secret, je fais quoi ?
 
 Applique ces étapes **dans cet ordre**. Considère le secret comme volé dès qu'il a quitté ta machine.
@@ -5,7 +7,7 @@ Applique ces étapes **dans cet ordre**. Considère le secret comme volé dès q
 1. **Révoque** la clé chez le fournisseur. C'est la seule étape qui arrête le risque.
 2. **Crée** une nouvelle clé et déploie-la.
 3. **Vérifie les journaux** du fournisseur : la clé a-t-elle servi depuis la fuite ?
-4. **Nettoie l'historique** si nécessaire.
+4. **Nettoie l'historique** si nécessaire. GitHub précise qu'une fois la clé révoquée, c'est souvent inutile.
 5. **Bloque la récidive** avec un hook et un scan en CI.
 
 > **À retenir.** Supprimer le fichier dans un nouveau commit ne supprime rien : le secret reste dans l'historique, les forks et les clones.

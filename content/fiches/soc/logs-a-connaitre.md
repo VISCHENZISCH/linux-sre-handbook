@@ -1,3 +1,5 @@
+Il existe des centaines d'identifiants d'événements. Une quinzaine suffit pour la plupart des enquêtes.
+
 ## Linux
 
 | Source | Ce qu'on y trouve |
@@ -54,7 +56,7 @@ Sysmon ajoute les détails que Windows ne journalise pas par défaut.
 | ID | Événement |
 |---|---|
 | 1 | Création de processus, avec hash et parent |
-| 3 | Connexion réseau |
+| 3 | Connexion réseau (désactivé par défaut) |
 | 11 | Fichier créé |
 | 22 | Requête DNS |
 

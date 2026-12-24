@@ -1,3 +1,5 @@
+Ajouter dix scanners à un pipeline prend une journée. Faire en sorte que l'équipe lise leurs résultats prend beaucoup plus longtemps. Commence petit.
+
 ## Shift left, en clair
 
 « Shift left » veut dire déplacer les contrôles de sécurité vers le début du projet. Une faille vue dans l'éditeur coûte quelques minutes. La même faille vue en production coûte un incident.

@@ -1,3 +1,5 @@
+On imagine des pirates sur grand écran. En vrai, le métier consiste surtout à lire, comparer, douter et bien écrire.
+
 ## Ce que fait un analyste SOC
 
 Un SOC (*Security Operations Center*) surveille, détecte et répond. L'analyste reçoit des alertes et doit répondre à une seule question : **est-ce un incident ?**

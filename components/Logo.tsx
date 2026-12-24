@@ -1,31 +1,26 @@
-// Lettrage dessiné pour OpenBook : aucune police n'est utilisée.
-// Les deux « o » de Book sont les deux pages d'un livre ouvert, reliées par la tranche.
-const pages = {
-  gauche: "M430 60C423 49 412 44 401 44C386 44 377 54 377 69C377 84 386 93 401 93C412 93 423 95 430 104Z",
-  droite: "M430 60C437 49 448 44 459 44C474 44 483 54 483 69C483 84 474 93 459 93C448 93 437 95 430 104Z",
-};
+// Lettrage dessiné pour OpenBook : larges lettres carrées, aucune police utilisée.
+// Les deux « o » de Book sont les pages d'un livre ouvert, reliées par la tranche.
+const trait = { fill: "none", stroke: "currentColor", strokeWidth: 11, strokeLinejoin: "round" as const };
 
-export function Logo({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 588 134" role="img" aria-label="OpenBook">
-      <g fill="none" stroke="currentColor" strokeWidth="16" strokeLinejoin="round">
-        <path d="M45 16C73 16 81 29 81 54.5C81 80 73 93 45 93S9 80 9 54.5C9 29 17 16 45 16Z" />
-        <path d="M112 68C112 53 121 44 135 44C151 44 160 53 160 68.5C160 84 151 93 135 93C121 93 112 84 112 68Z" />
-        <path d="M188 76L237 64C235 51 226 44 213 44C197 44 187 53 187 68.5C187 84 198 93 214 93C224 93 231 90 237 83" strokeLinejoin="miter" />
-        <path d="M268 101V67C268 52 277 44 290 44C304 44 312 52 312 67V101" />
-        <path d="M337 16H355C368 16 374 23 374 34C374 45 367 52 355 52H337H358C372 52 380 60 380 72.5C380 85 372 93 358 93H337Z" strokeLinejoin="miter" />
-      </g>
-      {/* p : hampe coupée en marque-page */}
-      <path fill="currentColor" d="M104 36H120V131L112 122L104 131Z" />
-      <path fill="currentColor" d="M260 36H276V60H260Z" />
-      <g stroke="currentColor" strokeWidth="14" strokeLinejoin="round" transform="translate(29 0)">
-        <path className="logo-page" d={pages.gauche} />
-        <path className="logo-page" d={pages.droite} />
-      </g>
-      <g fill="none" stroke="currentColor" strokeWidth="16">
-        <path d="M538 8V101" />
-        <path d="M572 40L543 69L575 101" strokeLinejoin="miter" />
-      </g>
-    </svg>
-  );
-}
+const Open = () => (
+  <g {...trait}>
+    <path d="M28 12H64A20 20 0 0 1 84 32V50A20 20 0 0 1 64 70H28A20 20 0 0 1 8 50V32A20 20 0 0 1 28 12Z" />
+    <path d="M104 94V30H150A14 14 0 0 1 164 44V56A14 14 0 0 1 150 70H104" />
+    <path d="M184 50H244V44A14 14 0 0 0 230 30H198A14 14 0 0 0 184 44V56A14 14 0 0 0 198 70H242" />
+    <path d="M264 75.5V30H308A14 14 0 0 1 322 44V75.5" />
+  </g>
+);
+const Book = () => (
+  <g {...trait}>
+    <path d="M8 40H58A14 14 0 0 0 58 12H8V70H62A15 15 0 0 0 62 40" />
+    <path className="logo-page" d="M172 40C163 32 153 30 142 30H114A14 14 0 0 0 100 44V56A14 14 0 0 0 114 70H142C153 70 163 72 172 80Z" />
+    <path className="logo-page" d="M172 40C181 32 191 30 202 30H230A14 14 0 0 1 244 44V56A14 14 0 0 1 230 70H202C191 70 181 72 172 80Z" />
+    <path d="M266 4V75.5M318 29L271 52L320 74" />
+  </g>
+);
+
+export const Logo = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 668 100" role="img" aria-label="OpenBook"><Open /><g transform="translate(340 0)"><Book /></g></svg>
+);
+export const LogoOpen = () => <svg viewBox="0 0 330 100" aria-hidden="true"><Open /></svg>;
+export const LogoBook = () => <svg viewBox="0 0 328 100" aria-hidden="true"><Book /></svg>;

@@ -1,6 +1,8 @@
+Le jour de l'incident, personne ne lit un document de quarante pages. Ces étapes tiennent en tête.
+
 ## Les six étapes
 
-Le modèle PICERL du SANS reste le plus simple à retenir.
+Le modèle PICERL du SANS reste le plus simple à retenir. Depuis 2025, le NIST rattache plutôt la réponse aux fonctions de son cadre CSF 2.0 : l'idée est la même, mais la préparation y prend plus de place.
 
 1. **Préparation** : contacts, accès, sauvegardes testées, procédures.
 2. **Identification** : confirmer l'incident et son étendue.

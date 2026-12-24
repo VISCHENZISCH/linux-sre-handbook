@@ -63,8 +63,8 @@ export function Recherche() {
         </div>
         <div aria-live="polite">
           {erreur && <p className="vide">La recherche n'a pas pu se charger. Vérifie ta connexion, puis rouvre cette fenêtre.</p>}
-          {!erreur && !q && <p className="vide">Essaie « 137 », « phishing », « deadlock » ou « MCP ».</p>}
-          {!erreur && q && index && !resultats.length && <p className="vide">Rien pour « {q} ». Essaie un seul mot, ou le terme anglais.</p>}
+          {!erreur && !q && <p className="vide">Essaie « 137 », « phishing », « deadlock » ou « MCP ».</p>}
+          {!erreur && q && index && !resultats.length && <p className="vide">Rien pour « {q} ». Essaie un seul mot, ou le terme anglais.</p>}
         </div>
         <ul>
           {resultats.map((r, i) => (

@@ -1,0 +1,722 @@
+{
+ "sre-slo": {
+  "titre": "Service Level Objectives",
+  "org": "Google SRE Book",
+  "note": "Le chapitre qui définit SLI, SLO et SLA.",
+  "url": "https://sre.google/sre-book/service-level-objectives/"
+ },
+ "sre-risk": {
+  "titre": "Embracing Risk",
+  "org": "Google SRE Book",
+  "note": "Pourquoi viser 100 % est une mauvaise idée.",
+  "url": "https://sre.google/sre-book/embracing-risk/"
+ },
+ "sre-toil": {
+  "titre": "Eliminating Toil",
+  "org": "Google SRE Book",
+  "note": "Ce qui compte comme toil, et la règle des 50 %.",
+  "url": "https://sre.google/sre-book/eliminating-toil/"
+ },
+ "sre-postmortem": {
+  "titre": "Postmortem Culture",
+  "org": "Google SRE Book",
+  "note": "Écrire un compte rendu sans chercher de coupable.",
+  "url": "https://sre.google/sre-book/postmortem-culture/"
+ },
+ "sre-golden": {
+  "titre": "Monitoring Distributed Systems",
+  "org": "Google SRE Book",
+  "note": "Les quatre signaux d'or.",
+  "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+ },
+ "sre-alert": {
+  "titre": "Alerting on SLOs",
+  "org": "Google SRE Workbook",
+  "note": "Le calcul des burn rates, avec les seuils.",
+  "url": "https://sre.google/workbook/alerting-on-slos/"
+ },
+ "gregg-60": {
+  "titre": "Linux Performance Analysis in 60 Seconds",
+  "org": "Netflix, Brendan Gregg",
+  "note": "Les dix commandes d'origine, expliquées une par une.",
+  "url": "https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf"
+ },
+ "gregg-use": {
+  "titre": "The USE Method",
+  "org": "Brendan Gregg",
+  "note": "La méthode et une liste de contrôle par ressource.",
+  "url": "https://www.brendangregg.com/usemethod.html"
+ },
+ "gregg-load": {
+  "titre": "Linux Load Averages",
+  "org": "Brendan Gregg",
+  "note": "L'enquête sur ce que compte vraiment la charge.",
+  "url": "https://www.brendangregg.com/blog/2017-08-08/linux-load-averages.html"
+ },
+ "gregg-perf": {
+  "titre": "Linux Performance",
+  "org": "Brendan Gregg",
+  "note": "La carte des outils d'analyse.",
+  "url": "https://www.brendangregg.com/linuxperf.html"
+ },
+ "k8s-debug": {
+  "titre": "Debug Pods",
+  "org": "Kubernetes",
+  "note": "Que faire selon l'état du pod.",
+  "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/"
+ },
+ "k8s-probes": {
+  "titre": "Liveness, Readiness and Startup Probes",
+  "org": "Kubernetes",
+  "note": "Le rôle exact de chaque sonde.",
+  "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/"
+ },
+ "k8s-life": {
+  "titre": "Pod Lifecycle",
+  "org": "Kubernetes",
+  "note": "États, redémarrages et délai d'arrêt.",
+  "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/"
+ },
+ "k8s-res": {
+  "titre": "Resource Management",
+  "org": "Kubernetes",
+  "note": "Requests, limits et OOM.",
+  "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+ },
+ "k8s-deploy": {
+  "titre": "Deployments",
+  "org": "Kubernetes",
+  "note": "Mises à jour progressives et retour arrière.",
+  "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+ },
+ "k8s-pss": {
+  "titre": "Pod Security Standards",
+  "org": "Kubernetes",
+  "note": "Les trois profils : privileged, baseline, restricted.",
+  "url": "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+ },
+ "k8s-netpol": {
+  "titre": "Network Policies",
+  "org": "Kubernetes",
+  "note": "Isolation des pods, avec des exemples prêts.",
+  "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+ },
+ "docker-best": {
+  "titre": "Building Best Practices",
+  "org": "Docker",
+  "note": "Cache, étapes, versions figées.",
+  "url": "https://docs.docker.com/build/building/best-practices/"
+ },
+ "docker-multi": {
+  "titre": "Multi-stage Builds",
+  "org": "Docker",
+  "note": "Réduire l'image finale.",
+  "url": "https://docs.docker.com/build/building/multi-stage/"
+ },
+ "docker-compose": {
+  "titre": "Compose Services Reference",
+  "org": "Docker",
+  "note": "depends_on, healthcheck et le reste.",
+  "url": "https://docs.docker.com/reference/compose-file/services/"
+ },
+ "docker-sec": {
+  "titre": "Docker Engine Security",
+  "org": "Docker",
+  "note": "Namespaces, cgroups, capabilities.",
+  "url": "https://docs.docker.com/engine/security/"
+ },
+ "docker-stop": {
+  "titre": "docker container stop",
+  "org": "Docker",
+  "note": "Signal envoyé et délai avant SIGKILL.",
+  "url": "https://docs.docker.com/reference/cli/docker/container/stop/"
+ },
+ "docker-file": {
+  "titre": "Dockerfile Reference",
+  "org": "Docker",
+  "note": "CMD, ENTRYPOINT, forme shell et forme exec.",
+  "url": "https://docs.docker.com/reference/dockerfile/"
+ },
+ "tf-s3": {
+  "titre": "Backend S3",
+  "org": "HashiCorp Terraform",
+  "note": "use_lockfile et la fin du verrou DynamoDB.",
+  "url": "https://developer.hashicorp.com/terraform/language/backend/s3"
+ },
+ "tf-sensitive": {
+  "titre": "Manage Sensitive Data",
+  "org": "HashiCorp Terraform",
+  "note": "Pourquoi l'état contient tes secrets.",
+  "url": "https://developer.hashicorp.com/terraform/language/manage-sensitive-data"
+ },
+ "ansible": {
+  "titre": "Introduction to Ansible",
+  "org": "Ansible",
+  "note": "Fonctionnement sans agent et idempotence.",
+  "url": "https://docs.ansible.com/projects/ansible/latest/getting_started/introduction.html"
+ },
+ "opengitops": {
+  "titre": "GitOps Principles",
+  "org": "OpenGitOps, CNCF",
+  "note": "Les quatre principes en une page.",
+  "url": "https://opengitops.dev/"
+ },
+ "argocd": {
+  "titre": "Argo CD",
+  "org": "Argo Project",
+  "note": "Documentation de l'agent GitOps.",
+  "url": "https://argo-cd.readthedocs.io/en/stable/"
+ },
+ "finops": {
+  "titre": "FinOps Framework",
+  "org": "FinOps Foundation",
+  "note": "Rôles, phases et pratiques.",
+  "url": "https://www.finops.org/framework/"
+ },
+ "otel": {
+  "titre": "Signals",
+  "org": "OpenTelemetry",
+  "note": "Traces, métriques, logs, baggage.",
+  "url": "https://opentelemetry.io/docs/concepts/signals/"
+ },
+ "prom": {
+  "titre": "Overview",
+  "org": "Prometheus",
+  "note": "Architecture et modèle de données.",
+  "url": "https://prometheus.io/docs/introduction/overview/"
+ },
+ "prom-inst": {
+  "titre": "Instrumentation",
+  "org": "Prometheus",
+  "note": "Quoi mesurer, et le piège de la cardinalité.",
+  "url": "https://prometheus.io/docs/practices/instrumentation/"
+ },
+ "loki": {
+  "titre": "Grafana Loki",
+  "org": "Grafana Labs",
+  "note": "Logs indexés par labels.",
+  "url": "https://grafana.com/docs/loki/latest/"
+ },
+ "ssh-moz": {
+  "titre": "OpenSSH Guidelines",
+  "org": "Mozilla",
+  "note": "Une configuration serveur et client commentée.",
+  "url": "https://infosec.mozilla.org/guidelines/openssh"
+ },
+ "sshd": {
+  "titre": "sshd_config(5)",
+  "org": "man7.org",
+  "note": "Toutes les options du serveur SSH.",
+  "url": "https://man7.org/linux/man-pages/man5/sshd_config.5.html"
+ },
+ "ufw": {
+  "titre": "Firewall",
+  "org": "Ubuntu Server",
+  "note": "Utilisation d'UFW.",
+  "url": "https://ubuntu.com/server/docs/how-to/security/firewalls/"
+ },
+ "fail2ban": {
+  "titre": "Fail2ban",
+  "org": "GitHub",
+  "note": "Le projet et ses filtres.",
+  "url": "https://github.com/fail2ban/fail2ban"
+ },
+ "systemd-exec": {
+  "titre": "systemd.exec(5)",
+  "org": "man7.org",
+  "note": "Les options d'isolation d'un service.",
+  "url": "https://man7.org/linux/man-pages/man5/systemd.exec.5.html"
+ },
+ "systemd-service": {
+  "titre": "systemd.service(5)",
+  "org": "man7.org",
+  "note": "Restart, délais et types de service.",
+  "url": "https://man7.org/linux/man-pages/man5/systemd.service.5.html"
+ },
+ "ss": {
+  "titre": "ss(8)",
+  "org": "man7.org",
+  "note": "Lister les sockets.",
+  "url": "https://man7.org/linux/man-pages/man8/ss.8.html"
+ },
+ "lvextend": {
+  "titre": "lvextend(8)",
+  "org": "man7.org",
+  "note": "Agrandir un volume logique.",
+  "url": "https://man7.org/linux/man-pages/man8/lvextend.8.html"
+ },
+ "journalctl": {
+  "titre": "journalctl(1)",
+  "org": "man7.org",
+  "note": "Filtrer les journaux.",
+  "url": "https://man7.org/linux/man-pages/man1/journalctl.1.html"
+ },
+ "sysctl-vm": {
+  "titre": "Documentation de /proc/sys/vm",
+  "org": "Noyau Linux",
+  "note": "Swappiness et réglages mémoire.",
+  "url": "https://docs.kernel.org/admin-guide/sysctl/vm.html"
+ },
+ "sysctl-fs": {
+  "titre": "Documentation de /proc/sys/fs",
+  "org": "Noyau Linux",
+  "note": "file-max et inodes.",
+  "url": "https://docs.kernel.org/admin-guide/sysctl/fs.html"
+ },
+ "keepalived": {
+  "titre": "Introduction",
+  "org": "Keepalived",
+  "note": "VRRP et adresse IP virtuelle.",
+  "url": "https://keepalived.readthedocs.io/en/latest/introduction.html"
+ },
+ "patroni": {
+  "titre": "patronictl",
+  "org": "Patroni",
+  "note": "Différence entre switchover et failover.",
+  "url": "https://patroni.github.io/latest/patronictl.html"
+ },
+ "pg-dump": {
+  "titre": "Backup and Restore",
+  "org": "PostgreSQL",
+  "note": "Dumps, copies physiques et restauration.",
+  "url": "https://www.postgresql.org/docs/current/backup.html"
+ },
+ "cisa-321": {
+  "titre": "#StopRansomware Guide",
+  "org": "CISA",
+  "note": "Sauvegardes hors ligne et réponse à un rançongiciel.",
+  "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+ },
+ "nist-cloud": {
+  "titre": "SP 800-145",
+  "org": "NIST",
+  "note": "La définition d'IaaS, PaaS et SaaS.",
+  "url": "https://csrc.nist.gov/pubs/sp/800/145/final"
+ },
+ "iana": {
+  "titre": "Service Names and Port Numbers",
+  "org": "IANA",
+  "note": "Le registre officiel des ports.",
+  "url": "https://www.iana.org/assignments/service-names-port-numbers"
+ },
+ "owasp": {
+  "titre": "OWASP Top 10:2025",
+  "org": "OWASP",
+  "note": "La liste officielle.",
+  "url": "https://top10.owasp.org/2025/"
+ },
+ "owasp-sqli": {
+  "titre": "SQL Injection Prevention",
+  "org": "OWASP Cheat Sheets",
+  "note": "Requêtes préparées dans chaque langage.",
+  "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+ },
+ "owasp-pw": {
+  "titre": "Password Storage",
+  "org": "OWASP Cheat Sheets",
+  "note": "Algorithmes et paramètres conseillés.",
+  "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+ },
+ "owasp-ssrf": {
+  "titre": "SSRF Prevention",
+  "org": "OWASP Cheat Sheets",
+  "note": "Listes d'autorisation et adresses à bloquer.",
+  "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html"
+ },
+ "owasp-csrf": {
+  "titre": "CSRF Prevention",
+  "org": "OWASP Cheat Sheets",
+  "note": "Jetons et cookies SameSite.",
+  "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+ },
+ "owasp-tm": {
+  "titre": "Threat Modeling",
+  "org": "OWASP Cheat Sheets",
+  "note": "Les quatre questions et STRIDE.",
+  "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html"
+ },
+ "owasp-secrets": {
+  "titre": "Secrets Management",
+  "org": "OWASP Cheat Sheets",
+  "note": "Cycle de vie, rotation, stockage.",
+  "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+ },
+ "owasp-docker": {
+  "titre": "Docker Security",
+  "org": "OWASP Cheat Sheets",
+  "note": "Règles pratiques, dont le socket Docker.",
+  "url": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html"
+ },
+ "jwt-bcp": {
+  "titre": "RFC 8725",
+  "org": "IETF",
+  "note": "Les erreurs JWT à éviter.",
+  "url": "https://www.rfc-editor.org/rfc/rfc8725.html"
+ },
+ "kev": {
+  "titre": "Known Exploited Vulnerabilities",
+  "org": "CISA",
+  "note": "Les failles réellement exploitées.",
+  "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+ },
+ "epss": {
+  "titre": "EPSS",
+  "org": "FIRST",
+  "note": "Probabilité d'exploitation à 30 jours.",
+  "url": "https://www.first.org/epss/"
+ },
+ "gitleaks": {
+  "titre": "Gitleaks",
+  "org": "GitHub",
+  "note": "Commandes et hook pre-commit.",
+  "url": "https://github.com/gitleaks/gitleaks"
+ },
+ "gh-remove": {
+  "titre": "Removing sensitive data",
+  "org": "GitHub Docs",
+  "note": "Révoquer d'abord, réécrire si nécessaire.",
+  "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"
+ },
+ "gh-push": {
+  "titre": "Push protection",
+  "org": "GitHub Docs",
+  "note": "Bloquer un secret avant le push.",
+  "url": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection"
+ },
+ "gh-oidc": {
+  "titre": "OpenID Connect",
+  "org": "GitHub Docs",
+  "note": "Se connecter au cloud sans clé longue durée.",
+  "url": "https://docs.github.com/en/actions/concepts/security/openid-connect"
+ },
+ "gh-hard": {
+  "titre": "Secure use reference",
+  "org": "GitHub Docs",
+  "note": "Figer les actions par SHA.",
+  "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+ },
+ "semgrep": {
+  "titre": "Quickstart",
+  "org": "Semgrep",
+  "note": "Premier scan de code.",
+  "url": "https://docs.semgrep.dev/getting-started/quickstart"
+ },
+ "trivy": {
+  "titre": "User Guide",
+  "org": "Trivy",
+  "note": "Scan d'images, de dépôts et d'IaC.",
+  "url": "https://trivy.dev/docs/latest/guide/"
+ },
+ "slsa": {
+  "titre": "SLSA",
+  "org": "OpenSSF",
+  "note": "Niveaux de confiance d'un build.",
+  "url": "https://slsa.dev/"
+ },
+ "cosign": {
+  "titre": "Signing Containers",
+  "org": "Sigstore",
+  "note": "Signer une image sans gérer de clé.",
+  "url": "https://docs.sigstore.dev/cosign/signing/signing_with_containers/"
+ },
+ "xz": {
+  "titre": "CVE-2024-3094",
+  "org": "NVD, NIST",
+  "note": "La porte dérobée de xz-utils.",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3094"
+ },
+ "tjactions": {
+  "titre": "Alerte tj-actions",
+  "org": "CISA",
+  "note": "La compromission d'actions GitHub de 2025.",
+  "url": "https://www.cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-tj-actionschanged-files-cve-2025-30066-and-reviewdogaction"
+ },
+ "nist-zt": {
+  "titre": "SP 800-207, Zero Trust",
+  "org": "NIST",
+  "note": "La définition de référence.",
+  "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+ },
+ "attack": {
+  "titre": "MITRE ATT&CK",
+  "org": "MITRE",
+  "note": "Tactiques et techniques des attaquants.",
+  "url": "https://attack.mitre.org/"
+ },
+ "attack-lsass": {
+  "titre": "T1003.001, LSASS Memory",
+  "org": "MITRE",
+  "note": "Vol d'identifiants en mémoire.",
+  "url": "https://attack.mitre.org/techniques/T1003/001/"
+ },
+ "attack-kerb": {
+  "titre": "T1558.003, Kerberoasting",
+  "org": "MITRE",
+  "note": "Description et détection.",
+  "url": "https://attack.mitre.org/techniques/T1558/003/"
+ },
+ "attack-spray": {
+  "titre": "T1110.003, Password Spraying",
+  "org": "MITRE",
+  "note": "Description et détection.",
+  "url": "https://attack.mitre.org/techniques/T1110/003/"
+ },
+ "attack-dns": {
+  "titre": "T1071.004, DNS",
+  "org": "MITRE",
+  "note": "Commande et contrôle par DNS.",
+  "url": "https://attack.mitre.org/techniques/T1071/004/"
+ },
+ "nist-ir": {
+  "titre": "SP 800-61 Rev. 3",
+  "org": "NIST",
+  "note": "Réponse à incident, version de 2025.",
+  "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+ },
+ "sigma": {
+  "titre": "Rules",
+  "org": "SigmaHQ",
+  "note": "Écrire une règle de détection.",
+  "url": "https://sigmahq.io/docs/basics/rules.html"
+ },
+ "sigma-cli": {
+  "titre": "sigma-cli",
+  "org": "GitHub",
+  "note": "Convertir une règle vers ton SIEM.",
+  "url": "https://github.com/SigmaHQ/sigma-cli"
+ },
+ "pyramid": {
+  "titre": "The Pyramid of Pain",
+  "org": "David J. Bianco",
+  "note": "L'article d'origine.",
+  "url": "https://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html"
+ },
+ "ms-4624": {
+  "titre": "Événement 4624",
+  "org": "Microsoft Learn",
+  "note": "Champs et types de connexion.",
+  "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624"
+ },
+ "ms-sysmon": {
+  "titre": "Sysmon",
+  "org": "Microsoft Learn",
+  "note": "Tous les événements décrits.",
+  "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"
+ },
+ "ms-append": {
+  "titre": "Events to Monitor",
+  "org": "Microsoft Learn",
+  "note": "Les événements Windows à surveiller.",
+  "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor"
+ },
+ "rfc3227": {
+  "titre": "RFC 3227",
+  "org": "IETF",
+  "note": "Ordre de collecte des preuves.",
+  "url": "https://www.rfc-editor.org/rfc/rfc3227.html"
+ },
+ "dmarc": {
+  "titre": "Overview",
+  "org": "DMARC.org",
+  "note": "Le principe d'alignement.",
+  "url": "https://dmarc.org/overview/"
+ },
+ "cnil": {
+  "titre": "Notifier une violation",
+  "org": "CNIL",
+  "note": "La démarche et le délai de 72 heures.",
+  "url": "https://www.cnil.fr/fr/services-en-ligne/notifier-une-violation-de-donnees-personnelles"
+ },
+ "lolbas": {
+  "titre": "LOLBAS",
+  "org": "Projet LOLBAS",
+  "note": "Binaires Windows détournés.",
+  "url": "https://lolbas-project.github.io/"
+ },
+ "vt": {
+  "titre": "How it works",
+  "org": "VirusTotal",
+  "note": "Ce qui est partagé quand tu envoies un fichier.",
+  "url": "https://docs.virustotal.com/docs/how-it-works"
+ },
+ "anssi": {
+  "titre": "Publications",
+  "org": "ANSSI",
+  "note": "Guides de sécurité en français.",
+  "url": "https://cyber.gouv.fr/publications"
+ },
+ "atomic": {
+  "titre": "Atomic Red Team",
+  "org": "Red Canary",
+  "note": "Petits tests pour vérifier tes détections.",
+  "url": "https://www.atomicredteam.io/"
+ },
+ "fork": {
+  "titre": "fork(2)",
+  "org": "man7.org",
+  "note": "Création de processus et copy-on-write.",
+  "url": "https://man7.org/linux/man-pages/man2/fork.2.html"
+ },
+ "wait": {
+  "titre": "wait(2)",
+  "org": "man7.org",
+  "note": "Zombies et codes de sortie.",
+  "url": "https://man7.org/linux/man-pages/man2/wait.2.html"
+ },
+ "bash": {
+  "titre": "Exit Status",
+  "org": "GNU Bash",
+  "note": "Les codes 126, 127 et 128+n.",
+  "url": "https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html"
+ },
+ "signal": {
+  "titre": "signal(7)",
+  "org": "man7.org",
+  "note": "Liste et comportement des signaux.",
+  "url": "https://man7.org/linux/man-pages/man7/signal.7.html"
+ },
+ "sigsafety": {
+  "titre": "signal-safety(7)",
+  "org": "man7.org",
+  "note": "Ce qu'on peut appeler dans un gestionnaire.",
+  "url": "https://man7.org/linux/man-pages/man7/signal-safety.7.html"
+ },
+ "pthreads": {
+  "titre": "pthreads(7)",
+  "org": "man7.org",
+  "note": "Vue d'ensemble des threads POSIX.",
+  "url": "https://man7.org/linux/man-pages/man7/pthreads.7.html"
+ },
+ "epoll": {
+  "titre": "epoll(7)",
+  "org": "man7.org",
+  "note": "Modes level et edge, avec exemples.",
+  "url": "https://man7.org/linux/man-pages/man7/epoll.7.html"
+ },
+ "select": {
+  "titre": "select(2)",
+  "org": "man7.org",
+  "note": "La limite de 1024 descripteurs.",
+  "url": "https://man7.org/linux/man-pages/man2/select.2.html"
+ },
+ "tcp": {
+  "titre": "tcp(7)",
+  "org": "man7.org",
+  "note": "Options et comportement de TCP.",
+  "url": "https://man7.org/linux/man-pages/man7/tcp.7.html"
+ },
+ "socket": {
+  "titre": "socket(7)",
+  "org": "man7.org",
+  "note": "SO_REUSEADDR et autres options.",
+  "url": "https://man7.org/linux/man-pages/man7/socket.7.html"
+ },
+ "read": {
+  "titre": "read(2)",
+  "org": "man7.org",
+  "note": "Lectures partielles et erreurs.",
+  "url": "https://man7.org/linux/man-pages/man2/read.2.html"
+ },
+ "fsync": {
+  "titre": "fsync(2)",
+  "org": "man7.org",
+  "note": "Ce qui est garanti sur le disque.",
+  "url": "https://man7.org/linux/man-pages/man2/fsync.2.html"
+ },
+ "rename": {
+  "titre": "rename(2)",
+  "org": "man7.org",
+  "note": "Remplacement atomique.",
+  "url": "https://man7.org/linux/man-pages/man2/rename.2.html"
+ },
+ "malloc": {
+  "titre": "malloc(3)",
+  "org": "man7.org",
+  "note": "Allocation et overcommit.",
+  "url": "https://man7.org/linux/man-pages/man3/malloc.3.html"
+ },
+ "proc": {
+  "titre": "proc(5)",
+  "org": "man7.org",
+  "note": "Tout ce que /proc expose.",
+  "url": "https://man7.org/linux/man-pages/man5/proc.5.html"
+ },
+ "ldd": {
+  "titre": "ldd(1)",
+  "org": "man7.org",
+  "note": "Et pourquoi l'éviter sur un binaire inconnu.",
+  "url": "https://man7.org/linux/man-pages/man1/ldd.1.html"
+ },
+ "asan": {
+  "titre": "AddressSanitizer",
+  "org": "LLVM",
+  "note": "Erreurs mémoire détectées.",
+  "url": "https://clang.llvm.org/docs/AddressSanitizer.html"
+ },
+ "tsan": {
+  "titre": "ThreadSanitizer",
+  "org": "LLVM",
+  "note": "Détection des courses.",
+  "url": "https://clang.llvm.org/docs/ThreadSanitizer.html"
+ },
+ "valgrind": {
+  "titre": "Quick Start",
+  "org": "Valgrind",
+  "note": "Prise en main de Memcheck.",
+  "url": "https://valgrind.org/docs/manual/quick-start.html"
+ },
+ "gcc-inst": {
+  "titre": "Instrumentation Options",
+  "org": "GCC",
+  "note": "Toutes les options -fsanitize.",
+  "url": "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html"
+ },
+ "openssf-c": {
+  "titre": "Compiler Options Hardening Guide",
+  "org": "OpenSSF",
+  "note": "Options de durcissement pour C et C++.",
+  "url": "https://best.openssf.org/Compiler-Hardening-Guides/Compiler-Options-Hardening-Guide-for-C-and-C++.html"
+ },
+ "anth-context": {
+  "titre": "Effective Context Engineering",
+  "org": "Anthropic",
+  "note": "Gérer le contexte d'un agent.",
+  "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+ },
+ "anth-agents": {
+  "titre": "Building Effective AI Agents",
+  "org": "Anthropic",
+  "note": "Workflows, agents et quand s'en passer.",
+  "url": "https://www.anthropic.com/research/building-effective-agents"
+ },
+ "anth-glossary": {
+  "titre": "Glossary",
+  "org": "Claude Docs",
+  "note": "Contexte, RAG, RLHF, tokens.",
+  "url": "https://platform.claude.com/docs/en/about-claude/glossary"
+ },
+ "mcp": {
+  "titre": "What is MCP?",
+  "org": "Model Context Protocol",
+  "note": "Le standard en une page.",
+  "url": "https://modelcontextprotocol.io/docs/getting-started/intro"
+ },
+ "owasp-llm": {
+  "titre": "LLM01 Prompt Injection",
+  "org": "OWASP GenAI",
+  "note": "Injection directe et indirecte.",
+  "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+ },
+ "xy": {
+  "titre": "The XY Problem",
+  "org": "xyproblem.info",
+  "note": "L'explication à envoyer à un collègue.",
+  "url": "https://xyproblem.info/"
+ },
+ "googlerev": {
+  "titre": "How to Write Code Review Comments",
+  "org": "Google",
+  "note": "D'où vient l'usage de « Nit ».",
+  "url": "https://google.github.io/eng-practices/review/reviewer/comments.html"
+ }
+}

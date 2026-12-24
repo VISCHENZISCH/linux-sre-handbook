@@ -1,3 +1,5 @@
+Tu relis le code de ton équipe. Mais qui relit les huit cents paquets installés avec ?
+
 ## Le problème
 
 Ton application contient quelques milliers de lignes à toi et des centaines de milliers écrites par d'autres. Une attaque de *supply chain* vise ces autres : une dépendance, une action CI, un registre, un compte de mainteneur.

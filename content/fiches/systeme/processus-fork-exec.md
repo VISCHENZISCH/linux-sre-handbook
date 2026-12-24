@@ -1,3 +1,5 @@
+Chaque commande tapée dans un terminal passe par ce mécanisme. Une fois compris, les zombies et les codes de sortie n'ont plus rien de mystérieux.
+
 ## Créer un processus
 
 Sous Unix, lancer un programme se fait en deux temps : `fork()` duplique le processus, puis `exec()` remplace le programme dans la copie.

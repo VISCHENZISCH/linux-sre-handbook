@@ -1,3 +1,5 @@
+Cette liste sert de langage commun entre développeurs et sécurité. Inutile de l'apprendre par cœur : il faut savoir reconnaître chaque cas dans du code.
+
 ## La liste 2025
 
 | Rang | Catégorie | Exemple concret |

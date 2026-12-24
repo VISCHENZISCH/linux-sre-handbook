@@ -1,46 +1,50 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { domaines, nomCourt } from "@/lib/domaines";
+import { useEffect, useRef, useState } from "react";
+import { domaines } from "@/lib/domaines";
 import { Logo } from "./Logo";
-import { Recherche } from "./Recherche";
+import { BoutonRecherche, Recherche } from "./Recherche";
 
 const liens = [["/questions", "Questions"], ["/jargon", "Jargon"], ["/parcours", "Parcours"], ["/ressources", "Ressources"]];
 
 export function Header() {
   const chemin = usePathname();
   const [menu, setMenu] = useState(false);
-  useEffect(() => setMenu(false), [chemin]);
+  const deroulant = useRef<HTMLDetailsElement>(null);
+  const fermer = () => { setMenu(false); if (deroulant.current) deroulant.current.open = false; };
+  useEffect(fermer, [chemin]);
   useEffect(() => {
-    const f = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false);
-    addEventListener("keydown", f);
-    return () => removeEventListener("keydown", f);
+    const touche = (e: KeyboardEvent) => e.key === "Escape" && fermer();
+    const clic = (e: MouseEvent) => { if (deroulant.current && !deroulant.current.contains(e.target as Node)) deroulant.current.open = false; };
+    addEventListener("keydown", touche);
+    addEventListener("click", clic);
+    return () => { removeEventListener("keydown", touche); removeEventListener("click", clic); };
   }, []);
   const theme = () => {
     const r = document.documentElement;
     r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark";
     try { localStorage.setItem("theme", r.dataset.theme); } catch {}
   };
-  const actif = (u: string) => (chemin === u || chemin.startsWith(u + "/") ? "page" as const : undefined);
+  const ici = (u: string) => chemin === u || chemin.startsWith(u + "/");
   return (
-    <header className={`entete ${chemin === "/" ? "entete-vert" : ""}`}>
+    <header className="entete">
       <div className="cadre entete-ligne">
         <Link href="/" aria-label="OpenBook, accueil"><Logo className="logo" /></Link>
         <nav id="menu" className={menu ? "nav ouvert" : "nav"} aria-label="Navigation principale">
-          {domaines.map((d) => <Link key={d.id} href={`/${d.id}`} aria-current={actif(`/${d.id}`)}>{nomCourt[d.id]}</Link>)}
-          <span className="nav-sep" aria-hidden="true" />
-          {liens.map(([u, t]) => <Link key={u} href={u} aria-current={actif(u)}>{t}</Link>)}
+          <details ref={deroulant} className="deroulant">
+            <summary className={domaines.some((d) => ici(`/${d.id}`)) ? "actif" : ""}>Domaines<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" /></svg></summary>
+            <div>{domaines.map((d) => <Link key={d.id} href={`/${d.id}`} aria-current={ici(`/${d.id}`) ? "page" : undefined}><strong>{d.nom}</strong><span>{d.accroche}</span></Link>)}</div>
+          </details>
+          {liens.map(([u, t]) => <Link key={u} href={u} aria-current={ici(u) ? "page" : undefined}>{t}</Link>)}
         </nav>
         <div className="outils">
-          <button className="rond" aria-label="Rechercher" onClick={() => dispatchEvent(new Event("ouvrir-recherche"))}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
+          <button className="icone" aria-label="Changer de thème" onClick={theme}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" /></svg>
           </button>
-          <button className="rond" aria-label="Changer de thème" onClick={theme}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor" /></svg>
-          </button>
-          <button className="rond burger" aria-label="Menu" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">{menu ? <path d="M5 5l14 14M19 5 5 19" /> : <path d="M3 7h18M3 12h18M3 17h18" />}</svg>
+          <BoutonRecherche className="bouton petit">Rechercher</BoutonRecherche>
+          <button className="icone burger" aria-label="Menu" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">{menu ? <path d="M5 5l14 14M19 5 5 19" /> : <path d="M3 8h18M3 16h18" />}</svg>
           </button>
         </div>
       </div>

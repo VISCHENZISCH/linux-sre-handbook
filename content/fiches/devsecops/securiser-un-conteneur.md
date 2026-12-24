@@ -1,3 +1,5 @@
+« C'est dans un conteneur, donc c'est isolé. » Pas vraiment. Voici ce qu'un conteneur protège, et ce qu'il laisse passer.
+
 ## Un conteneur n'est pas une machine virtuelle
 
 Un conteneur est un processus Linux isolé par des **namespaces** (ce qu'il voit) et limité par des **cgroups** (ce qu'il consomme). Il partage le noyau de l'hôte. Une faille du noyau, ou une option trop permissive, suffit à en sortir.

@@ -18,7 +18,7 @@ const config: NextConfig = {
     ]);
   },
   async headers() {
-    return [{ source: "/(.*)", headers: [
+    return [{ source: "/rendus/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] }, { source: "/(.*)", headers: [
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "X-Frame-Options", value: "DENY" },
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

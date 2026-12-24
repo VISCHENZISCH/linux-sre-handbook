@@ -58,7 +58,7 @@ export function ListeQuestions({ items }: { items: QR[] }) {
       {!visibles.length && <p className="vide">Aucune question ne correspond. Retire un filtre pour en voir d'autres.</p>}
       <div className="qr-liste">
         {visibles.map((x) => (
-          <details key={x.id} id={x.id} className={`qr trait-${x.d}`}>
+          <details key={x.id} id={x.id} className={"qr"}>
             <summary><span dangerouslySetInnerHTML={{ __html: x.q }} /><small>{nomCourt[x.d]}, {x.n.toLowerCase()}{sues.includes(x.id) ? ", sue" : ""}</small></summary>
             <div className="prose" dangerouslySetInnerHTML={{ __html: x.html }} />
             <div className="qr-bas">

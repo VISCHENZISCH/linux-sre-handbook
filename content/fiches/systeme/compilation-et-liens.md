@@ -1,3 +1,5 @@
+Les messages du compilateur font peur parce qu'ils sont longs. Lis le premier, ignore les autres, et repère l'étape qui a échoué.
+
 ## De la source à l'exécutable
 
 | Étape | Commande | Résultat |

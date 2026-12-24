@@ -1,3 +1,5 @@
+« J'ai reçu un mail bizarre. » La personne qui te le signale te rend service. Réponds-lui vite, puis ouvre les en-têtes.
+
 ## Lire les en-têtes
 
 Demande le message **en pièce jointe** (`.eml`), pas un transfert : le transfert remplace les en-têtes d'origine.

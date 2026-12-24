@@ -28,8 +28,8 @@ export function ListeJargon() {
       <dl className="jargon">
         {vus.map((x) => (
           <div key={x.t} id={ancre(x.t)}>
-            <dt>{x.t}<span className={`puce fond-${x.c}`}>{themes[x.c]}</span></dt>
-            <dd>{x.d}{x.ex && <q>{x.ex.replace(/^« | »$/g, "")}</q>}</dd>
+            <dt>{x.t}<span className={"puce"}>{themes[x.c]}</span></dt>
+            <dd>{x.d}{x.ex && <q>{x.ex.replace(/^«\s|\s»$/g, "")}</q>}</dd>
           </div>
         ))}
       </dl>
