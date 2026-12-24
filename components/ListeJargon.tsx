@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { ancre, jargon, themes, type Theme } from "@/lib/jargon";
 import { normal } from "@/lib/texte";
+import { ChampFiltre } from "./ChampFiltre";
 
 const tries = [...jargon].sort((a, b) => a.t.localeCompare(b.t, "fr"));
 
@@ -17,7 +18,7 @@ export function ListeJargon() {
   return (
     <>
       <div className="filtres">
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filtrer les termes" aria-label="Filtrer les termes" />
+        <ChampFiltre q={q} setQ={setQ} texte="Filtrer les termes" />
         <div className="choix" role="group" aria-label="Thème">
           <button aria-pressed={!c} onClick={() => setC("")}>Tout</button>
           {(Object.keys(themes) as Theme[]).map((k) => <button key={k} aria-pressed={c === k} onClick={() => setC(k)}>{themes[k]}</button>)}

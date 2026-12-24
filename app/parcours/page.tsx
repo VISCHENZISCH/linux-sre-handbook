@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { domaines, fichesDe, getDomaine } from "@/lib/domaines";
 import { parcours } from "@/lib/parcours";
+import { LogoTech } from "@/components/LogoTech";
+import { logosFiche } from "@/lib/logos";
 
 export const metadata: Metadata = { title: "Parcours", description: "Quatre parcours étape par étape vers le DevOps, le DevSecOps, le SOC et la programmation système." };
 
@@ -18,7 +20,7 @@ export default function Page() {
             <ol className="etapes">
               {parcours[d.id].map((e) => (
                 <li key={e.t}><h3>{e.t}</h3><p>{e.d}</p><p><strong>Tu peux passer à la suite quand tu sais :</strong> {e.prouve[0].toLowerCase() + e.prouve.slice(1)}</p>
-                  <p className="nuage">{e.f.map((u) => <Link key={u} href={`/${u}`}>{titreFiche(u)}</Link>)}</p></li>
+                  <p className="nuage">{e.f.map((u) => <Link key={u} href={`/${u}`}>{logosFiche(u.split("/")[1]).slice(0, 2).map((l) => <LogoTech key={l} nom={l} petit />)}{titreFiche(u)}</Link>)}</p></li>
               ))}
             </ol>
           </section>

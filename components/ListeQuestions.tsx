@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { domaines, nomCourt, type DomaineId } from "@/lib/domaines";
 import type { Niveau } from "@/lib/questions";
 import { normal } from "@/lib/texte";
+import { ChampFiltre } from "./ChampFiltre";
 
 export type QR = { id: string; d: DomaineId; n: Niveau; q: string; html: string; fiche?: string };
 const niveaux: Niveau[] = ["Débutant", "Intermédiaire", "Avancé"];
@@ -41,7 +42,7 @@ export function ListeQuestions({ items }: { items: QR[] }) {
   return (
     <>
       <div className="filtres">
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filtrer les questions" aria-label="Filtrer les questions" />
+        <ChampFiltre q={q} setQ={setQ} texte="Filtrer les questions" />
         <div className="choix" role="group" aria-label="Domaine">
           <button aria-pressed={!d} onClick={() => setD("")}>Tous</button>
           {domaines.map((x) => <button key={x.id} aria-pressed={d === x.id} onClick={() => setD(x.id)}>{nomCourt[x.id]}</button>)}

@@ -12,21 +12,23 @@ import { erreurs } from "@/lib/erreurs";
 import { domaines, fichesDe } from "@/lib/domaines";
 import { ancre, jargon } from "@/lib/jargon";
 import { parcours } from "@/lib/parcours";
+import { LogoTech } from "@/components/LogoTech";
+import type { Logo } from "@/lib/logos";
 import { questions } from "@/lib/questions";
 import { sources } from "@/lib/sources";
 
 const mots = ["XY problem", "Blast radius", "Harness", "Footgun", "Toil", "Nit", "Prompt injection"];
-const editeurs = ["Google SRE", "Noyau Linux", "OWASP", "MITRE", "NIST", "Kubernetes", "Docker", "Microsoft Learn", "Anthropic"];
+const editeurs: [string, Logo?][] = [["Google SRE", "google"], ["Noyau Linux", "linux"], ["OWASP", "owasp"], ["Kubernetes", "kubernetes"], ["Docker", "docker"], ["Microsoft Learn", "microsoft"], ["Anthropic", "anthropic"], ["MITRE"], ["NIST"]];
 
 export default function Accueil() {
   const cartes = questions.map((q) => ({ id: q.id, d: q.d, q: marked.parseInline(q.q, { async: false }), html: markdown(q.r, q.d) }));
-  const fichiers = configs.map((c) => ({ nom: c.nom, note: c.note, titre: c.titre, lien: `/${c.fiche}`, html: lireConfig(c.fiche, c.nom) }));
+  const fichiers = configs.map((c) => ({ nom: c.nom, note: c.note, titre: c.titre, logo: c.logo, lien: `/${c.fiche}`, html: lireConfig(c.fiche, c.nom) }));
   const nbFiches = domaines.reduce((n, d) => n + fichesDe(d).length, 0);
   return (
     <>
       <section className="accueil">
         <div className="cadre">
-          <h1><span>Comprendre,</span> <span>puis réparer</span></h1>
+          <h1><span>Explorer</span> <span>&amp;&nbsp;Apprendre</span></h1>
           <div className="accueil-ligne">
             <p>DevOps, sécurité et système expliqués simplement. {nbFiches} fiches, {questions.length} questions d'entretien, et les sources pour vérifier.</p>
             <ChampAccueil />
@@ -42,10 +44,10 @@ export default function Accueil() {
         </div>
       </section>
 
-      <section className="cadre section">
+      <section id="diagnostic" className="cadre section">
         <h2>Quel message s'affiche chez toi ?</h2>
         <p className="chapeau">Choisis-le dans la liste. Tu sauras ce qu'il veut dire et quoi taper en premier.</p>
-        <Diagnostic commandes={erreurs.map((e) => { const systeme = e.cmd.startsWith("gcc"); return { html: colorer(e.cmd, "bash", systeme), editeur: systeme ? "vim" : "onedark" }; })} />
+        <Diagnostic commandes={erreurs.map((e) => colorer(e.cmd, "bash"))} />
       </section>
 
       <section className="fond-gris">
@@ -88,7 +90,7 @@ export default function Accueil() {
 
       <section className="cadre section preuves">
         <h2>{Object.keys(sources).length} pages de référence</h2><p className="chapeau">Chaque fiche renvoie aux documents qui la justifient. Ouvre-les pour vérifier ou aller plus loin.</p>
-        <ul>{editeurs.map((e) => <li key={e}>{e}</li>)}</ul>
+        <ul>{editeurs.map(([e, l]) => <li key={e}>{l && <LogoTech nom={l} petit />}{e}</li>)}</ul>
         <Link href="/ressources">Voir toutes les sources</Link>
       </section>
     </>

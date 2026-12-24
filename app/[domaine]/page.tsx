@@ -33,7 +33,7 @@ export default async function PageDomaine({ params }: P) {
         {d.groupes.map((g) => (
           <section key={g.titre} className="bloc">
             <h2>{g.titre}</h2>
-            <ul className="cartes">{g.fiches.map((f) => <Carte key={f.slug} lien={`/${d.id}/${f.slug}`} titre={f.titre} texte={f.resume} />)}</ul>
+            <ul className="cartes">{g.fiches.map((f) => <Carte key={f.slug} slug={f.slug} lien={`/${d.id}/${f.slug}`} titre={f.titre} texte={f.resume} />)}</ul>
           </section>
         ))}
         <section className="groupe">

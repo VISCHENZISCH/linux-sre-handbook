@@ -6,6 +6,9 @@ import { domaines, fichesDe, getDomaine } from "@/lib/domaines";
 import { questions } from "@/lib/questions";
 import { parFiche, sources } from "@/lib/sources";
 import { marked } from "marked";
+import { LogosTech, LogoTech } from "@/components/LogoTech";
+import { Sommaire } from "@/components/Sommaire";
+import { logoAdresse, logosFiche } from "@/lib/logos";
 
 type P = { params: Promise<{ domaine: string; fiche: string }> };
 export const dynamicParams = false;
@@ -34,11 +37,12 @@ export default async function PageFiche(p: P) {
         <div className="cadre">
           <nav className="fil" aria-label="Fil d'Ariane"><Link href="/">Accueil</Link><Link href={`/${d.id}`}>{d.nom}</Link></nav>
           <h1>{f.titre}</h1><p>{f.resume}</p>
+          {logosFiche(f.slug).length > 0 && <LogosTech noms={logosFiche(f.slug)} />}
           <p className="note">{minutes} minutes de lecture, <a href="#sources">{refs.length} {refs.length > 1 ? "sources" : "source"}</a></p>
         </div>
       </div>
       <div className="cadre fiche-grille">
-        <aside><nav aria-label="Sommaire"><strong>Dans cette fiche</strong>{sommaire.map((s) => <a key={s.id} href={`#${s.id}`}>{s.titre}</a>)}</nav></aside>
+        <aside><Sommaire parties={sommaire} /></aside>
         <div>
           <article className="prose fiche" dangerouslySetInnerHTML={{ __html: html }} />
           {qs.length > 0 && (
@@ -48,7 +52,7 @@ export default async function PageFiche(p: P) {
           )}
           <section id="sources" className="sources">
             <h2>Pour vérifier et creuser</h2>
-            <ul>{refs.map((r) => <li key={r.url}><a href={r.url} target="_blank" rel="noopener">{r.titre}</a><span>{r.org}. {r.note}</span></li>)}</ul>
+            <ul>{refs.map((r) => { const logo = logoAdresse(r.url); return <li key={r.url}><span className="source-logo">{logo && <LogoTech nom={logo} petit />}</span><div><a href={r.url} target="_blank" rel="noopener">{r.titre}</a><span>{r.org}. {r.note}</span></div></li>; })}</ul>
           </section>
           <nav className="suite" aria-label="Autres fiches">
             {avant ? <Link href={`/${d.id}/${avant.slug}`}><small>Précédente</small>{avant.titre}</Link> : <span />}

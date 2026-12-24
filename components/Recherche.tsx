@@ -3,8 +3,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as Touche } from "react";
 import type { Entree } from "@/app/recherche.json/route";
 import { normal } from "@/lib/texte";
-
-const Loupe = () => <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="10.5" r="6.5" /><path d="m15.2 15.6 3.6 4.6" /></svg>;
+import { Loupe } from "./ChampFiltre";
 
 export function BoutonRecherche({ children, q = "", className, label }: { children: React.ReactNode; q?: string; className?: string; label?: string }) {
   return <button type="button" className={className} aria-label={label} onClick={() => dispatchEvent(new CustomEvent("ouvrir-recherche", { detail: q }))}>{children}</button>;
@@ -37,10 +36,10 @@ function Surligne({ texte, q }: { texte: string; q: string }) {
   return bouts.map((b, i) => (b.m ? <mark key={i}>{b.t}</mark> : b.t));
 }
 
-type Props = { q: string; setQ: (q: string) => void; invite?: string; auto?: boolean; onFocus?: () => void; onQuitter: () => void };
+type Props = { q: string; setQ: (q: string) => void; auto?: boolean; onQuitter: () => void };
 
 // Le champ et sa liste : les résultats changent à chaque lettre.
-export function ChampRecherche({ q, setQ, invite = "Rechercher…", auto, onFocus, onQuitter }: Props) {
+export function ChampRecherche({ q, setQ, auto, onQuitter }: Props) {
   const router = useRouter();
   const id = useId();
   const [index, setIndex] = useState<Entree[] | null>(null);
@@ -62,10 +61,10 @@ export function ChampRecherche({ q, setQ, invite = "Rechercher…", auto, onFocu
   return (
     <>
       <div className="champ">
-        <input autoFocus={auto} type="search" value={q} placeholder={invite} enterKeyHint="go" autoComplete="off" aria-label="Rechercher dans OpenBook"
+        <input autoFocus={auto} type="search" value={q} placeholder="Rechercher…" enterKeyHint="go" autoComplete="off" aria-label="Rechercher dans OpenBook"
           role="combobox" aria-expanded={resultats.length > 0} aria-controls={`${id}-liste`} aria-autocomplete="list" aria-activedescendant={resultats[n] ? `${id}-${n}` : undefined}
-          onFocus={() => { preparer(); onFocus?.(); }} onChange={(e) => { setQ(e.target.value); setN(0); if (erreur) preparer(); }} onKeyDown={touche} />
-        <button type="button" aria-label="Ouvrir le résultat choisi" onClick={() => resultats[n] && aller(resultats[n].u)}><Loupe /></button>
+          onFocus={preparer} onChange={(e) => { setQ(e.target.value); setN(0); if (erreur) preparer(); }} onKeyDown={touche} />
+        <button type="button" className="champ-loupe" aria-label="Ouvrir le résultat choisi" onClick={() => resultats[n] && aller(resultats[n].u)}><Loupe /></button>
       </div>
       <div className="resultats" hidden={!q.trim()}>
         <p className="vide" role="status">{message || <span className="hors-ecran">{resultats.length} résultats</span>}</p>

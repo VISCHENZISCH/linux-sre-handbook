@@ -15,6 +15,20 @@ const typographie = (html: string) =>
 
 export const markdown = (md: string, domaine = "") => typographie(lecteurs[domaine === "systeme" ? "systeme" : "autre"].parse(md, { async: false }) as string);
 
+// À partir de trois colonnes, le tableau devient une suite de blocs sur téléphone : chaque case porte alors le nom de sa colonne.
+// Les rôles gardent la structure du tableau pour les lecteurs d'écran, que display: block efface.
+function tableau(html: string) {
+  const noms = [...html.matchAll(/<th[^>]*>(.*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").replace(/"/g, "&quot;"));
+  if (noms.length < 3) return `<div class="table">${html}</div>`;
+  const corps = html
+    .replace("<table>", '<table role="table">').replace(/<(thead|tbody)>/g, '<$1 role="rowgroup">').replace(/<th(?=[ >])/g, '<th role="columnheader"')
+    .replace(/<tr>([\s\S]*?)<\/tr>/g, (_, ligne: string) => {
+      let i = 0;
+      return `<tr role="row">${ligne.replace(/<td([^>]*)>(.*?)<\/td>/g, (_t, a: string, c: string) => `<td role="cell"${/^\d+$/.test(c) ? ' class="rang"' : ""} data-nom="${noms[i++]}"${a}><span>${c}</span></td>`)}</tr>`;
+    });
+  return `<div class="table large">${corps}</div>`;
+}
+
 export function lireFiche(domaine: string, slug: string) {
   const brut = markdown(readFileSync(join(process.cwd(), "content", "fiches", domaine, `${slug}.md`), "utf8"), domaine);
   const sommaire: { id: string; titre: string }[] = [];
@@ -25,7 +39,7 @@ export function lireFiche(domaine: string, slug: string) {
       sommaire.push({ id, titre });
       return `<h2 id="${id}">${t}</h2>`;
     })
-    .replace(/<table/g, '<div class="table"><table').replace(/<\/table>/g, "</table></div>");
+    .replace(/<table>[\s\S]*?<\/table>/g, tableau);
   const minutes = Math.max(2, Math.round(html.replace(/<[^>]+>/g, " ").split(/\s+/).length / 180));
   return { html, sommaire, minutes };
 }
