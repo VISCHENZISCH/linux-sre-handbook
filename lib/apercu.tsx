@@ -7,7 +7,9 @@ import type { Logo } from "./logos";
 
 // L'image qui s'affiche quand on partage un lien
 export const taille = { width: 1200, height: 630 };
-const lire = (...p: string[]) => readFileSync(join(process.cwd(), ...p));
+// Un dossier fixe par fonction : sinon, le build embarque tout le projet dans chaque page
+const police = (nom: string) => readFileSync(join(process.cwd(), "lib", "polices", nom));
+const logoSvg = (nom: string) => readFileSync(join(process.cwd(), "public", "logos", `${nom}.svg`));
 const image = (svg: string | Buffer) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 
 export function apercu(titre: string, texte: string, logo?: Logo) {
@@ -19,9 +21,9 @@ export function apercu(titre: string, texte: string, logo?: Logo) {
           <div style={{ fontFamily: "titre", fontSize: titre.length > 24 ? 76 : 96, lineHeight: 1.05, letterSpacing: "-0.03em" }}>{titre}</div>
           <div style={{ marginTop: 26, fontSize: 36, lineHeight: 1.35, color: "#4a4a4d" }}>{texte}</div>
         </div>
-        {logo && <img src={image(lire("public", "logos", `${logo}.svg`))} width={210} height={210} alt="" style={{ objectFit: "contain" }} />}
+        {logo && <img src={image(logoSvg(logo))} width={210} height={210} alt="" style={{ objectFit: "contain" }} />}
       </div>
     </div>,
-    { ...taille, fonts: [{ name: "titre", data: lire("lib", "polices", "titre.ttf"), weight: 800 }, { name: "texte", data: lire("lib", "polices", "texte.ttf"), weight: 500 }] },
+    { ...taille, fonts: [{ name: "titre", data: police("titre.ttf"), weight: 800 }, { name: "texte", data: police("texte.ttf"), weight: 500 }] },
   );
 }

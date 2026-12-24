@@ -595,6 +595,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
   .fiche-grille > div { max-width: none; padding-top: 28px; }
 
   .qr-bas a, .liees a, .sources li a, .suite a, .lignes dt a, .quiz-actions > a, .resultat a, .preuves > a { display: inline-flex; align-items: center; min-height: 44px; }
+  .liees a { display: block; min-height: 0; padding-block: 9px; } /* le texte peut contenir du code : pas de flex */
   .suite a { flex-direction: column; align-items: flex-start; justify-content: center; }
   .suite a:last-child:not(:first-child) { align-items: flex-end; }
   .liees code { margin-inline: 0.3em; }

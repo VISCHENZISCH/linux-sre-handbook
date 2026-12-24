@@ -40,6 +40,48 @@ ssize_t lire_tout(int fd, void *buf, size_t n) {
 }
 ```
 
+## Une panne, pas à pas
+
+Le service marche très bien pendant une semaine, puis répond `open: Too many open files`. Regarde ce qu'il garde ouvert :
+
+```bash
+ls /proc/4121/fd | wc -l
+ls -l /proc/4121/fd | awk '{print $NF}' | sort | uniq -c | sort -rn | head -3
+```
+
+```text
+1024
+1020 /etc/webapp/vide.conf
+```
+
+Le même fichier, 1 020 fois. Ce n'est pas une limite trop basse, c'est une **fuite**. Va voir la fonction qui le lit :
+
+```c
+static int lire_config(const char *chemin) {
+    char buf[64];
+    int fd = open(chemin, O_RDONLY);
+    if (fd < 0) return -1;
+    ssize_t n = read(fd, buf, sizeof buf);
+    if (n <= 0) return -1;      // on sort sans fermer
+    close(fd);
+    return 0;
+}
+```
+
+Le cas normal est bon. Mais si le fichier est vide, on sort par le milieu, et le descripteur reste ouvert. Voilà pourquoi personne ne l'a vu pendant les tests.
+
+Prépare une seule sortie, qui ferme toujours :
+
+```c
+    int ok = -1;
+    ssize_t n = read(fd, buf, sizeof buf);
+    if (n > 0) ok = 0;
+    close(fd);
+    return ok;
+```
+
+Pour attraper ce genre d'erreur plus tôt, lance le programme avec `valgrind --track-fds=yes`.
+
 ## Écrit ne veut pas dire sauvegardé
 
 `write()` copie les données dans le **page cache**. Le disque les reçoit plus tard. En cas de coupure, elles sont perdues, sauf après `fsync()`.
@@ -69,3 +111,37 @@ sudo lsof +L1
 ```
 
 Redémarre le processus concerné, ou demande-lui de rouvrir ses journaux. Si rien n'apparaît, vérifie les inodes avec `df -i`.
+
+## Les erreurs fréquentes
+
+- **Ignorer un `write()` partiel.** Comme `read()`, il peut traiter moins d'octets que demandé. Boucle aussi.
+- **Oublier `O_CLOEXEC`.** Sans lui, les programmes lancés par le tien héritent de ses fichiers et de ses sockets.
+- **Faire un `rename()` entre deux disques.** Il échoue avec `EXDEV`. D'où la règle : fichier temporaire dans le **même** dossier.
+- **Écrire `sudo echo x > /etc/fichier`.** C'est ton shell, sans `sudo`, qui ouvre le fichier. Utilise `echo x | sudo tee /etc/fichier`.
+
+## Exercice
+
+Tu veux trier un fichier sur place. Que contient-il après cette commande, et pourquoi ?
+
+```bash
+sort noms.txt > noms.txt
+```
+
+<details>
+<summary>Voir la correction</summary>
+
+Il est **vide**. Le shell prépare la redirection avant de lancer le programme. Il ouvre `noms.txt` en écriture, ce qui l'efface, puis démarre `sort`, qui n'a plus rien à lire.
+
+```bash
+sort -o noms.txt noms.txt
+```
+
+Avec `-o`, `sort` lit tout avant d'ouvrir la sortie. Pour les outils sans option de ce genre, passe par un fichier temporaire :
+
+```bash
+grep -v '^#' app.conf > app.conf.tmp && mv app.conf.tmp app.conf
+```
+
+Dans tes scripts, `set -o noclobber` fait refuser à Bash d'écraser un fichier existant avec `>`.
+
+</details>
