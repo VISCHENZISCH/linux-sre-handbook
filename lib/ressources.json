@@ -1,0 +1,308 @@
+[
+ {
+  "id": "linux",
+  "titre": "Linux et administration",
+  "liens": [
+   {
+    "titre": "Linux Journey",
+    "desc": "Parcours progressif et gratuit : ligne de commande, permissions, processus, réseau.",
+    "type": "Tutoriel",
+    "url": "https://linuxjourney.com/"
+   },
+   {
+    "titre": "The Linux Command Line (William Shotts)",
+    "desc": "Livre gratuit de référence pour maîtriser le shell Bash.",
+    "type": "Guide",
+    "url": "https://linuxcommand.org/tlcl.php"
+   },
+   {
+    "titre": "ArchWiki",
+    "desc": "Documentation communautaire très détaillée, utile quelle que soit la distribution.",
+    "type": "Référence",
+    "url": "https://wiki.archlinux.org/"
+   },
+   {
+    "titre": "Documentation du noyau Linux",
+    "desc": "Référence officielle du kernel : sysctl, cgroups, ordonnanceur, mémoire.",
+    "type": "Doc officielle",
+    "url": "https://www.kernel.org/doc/html/latest/"
+   },
+   {
+    "titre": "Linux Performance (Brendan Gregg)",
+    "desc": "Outils et méthodologies d'analyse de performance Linux.",
+    "type": "Référence",
+    "url": "https://www.brendangregg.com/linuxperf.html"
+   }
+  ]
+ },
+ {
+  "id": "docker",
+  "titre": "Docker et conteneurs",
+  "liens": [
+   {
+    "titre": "Docker - Get Started",
+    "desc": "Documentation officielle : concepts, premier conteneur, Compose.",
+    "type": "Doc officielle",
+    "url": "https://docs.docker.com/get-started"
+   },
+   {
+    "titre": "Docker Curriculum",
+    "desc": "Tutoriel complet et gratuit, de l'installation au déploiement.",
+    "type": "Tutoriel",
+    "url": "https://docker-curriculum.com/"
+   },
+   {
+    "titre": "TechWorld with Nana - Docker Tutorial for Beginners",
+    "desc": "Vue d'ensemble des concepts Docker en vidéo (YouTube).",
+    "type": "Vidéo",
+    "url": "https://www.youtube.com/watch?v=3c-iBn73dDE"
+   },
+   {
+    "titre": "Bonnes pratiques de sécurité Dockerfile",
+    "desc": "Image minimale, utilisateur non-root, multi-stage, gestion des secrets.",
+    "type": "Guide",
+    "url": "https://www.sysdig.com/learn-cloud-native/dockerfile-best-practices"
+   },
+   {
+    "titre": "Hadolint",
+    "desc": "Linter Dockerfile : détecte les mauvaises pratiques avant le build.",
+    "type": "Outil",
+    "url": "https://github.com/hadolint/hadolint"
+   },
+   {
+    "titre": "Trivy",
+    "desc": "Scanner de vulnérabilités pour images, fichiers IaC et dépôts.",
+    "type": "Outil",
+    "url": "https://trivy.dev/"
+   }
+  ]
+ },
+ {
+  "id": "kubernetes",
+  "titre": "Kubernetes",
+  "liens": [
+   {
+    "titre": "Tutoriels officiels Kubernetes",
+    "desc": "Parcours pas à pas : déploiement, Services, configuration, stateful.",
+    "type": "Doc officielle",
+    "url": "https://kubernetes.io/docs/tutorials/"
+   },
+   {
+    "titre": "kubectl Quick Reference",
+    "desc": "Aide-mémoire officiel des commandes kubectl.",
+    "type": "Référence",
+    "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/"
+   },
+   {
+    "titre": "TechWorld with Nana - Kubernetes Tutorial for Beginners",
+    "desc": "Architecture et objets Kubernetes expliqués en vidéo (YouTube).",
+    "type": "Vidéo",
+    "url": "https://www.youtube.com/watch?v=X48VuDVv0do"
+   },
+   {
+    "titre": "kube-score",
+    "desc": "Analyse statique des manifests et recommandations de fiabilité.",
+    "type": "Outil",
+    "url": "https://kube-score.com/"
+   },
+   {
+    "titre": "kubesec",
+    "desc": "Score de sécurité des ressources Kubernetes.",
+    "type": "Outil",
+    "url": "https://kubesec.io/"
+   },
+   {
+    "titre": "Checkov",
+    "desc": "Scan de l'Infrastructure as Code : Kubernetes, Terraform, Helm.",
+    "type": "Outil",
+    "url": "https://www.checkov.io/"
+   }
+  ]
+ },
+ {
+  "id": "cicd",
+  "titre": "CI/CD et GitHub Actions",
+  "liens": [
+   {
+    "titre": "GitHub Skills - GitHub Actions",
+    "desc": "Labs interactifs officiels, réalisés directement dans un dépôt.",
+    "type": "Lab",
+    "url": "https://learn.github.com/skills"
+   },
+   {
+    "titre": "Documentation GitHub Actions",
+    "desc": "Workflows, runners, secrets, environnements et réutilisation.",
+    "type": "Doc officielle",
+    "url": "https://docs.github.com/en/actions"
+   },
+   {
+    "titre": "TechWorld with Nana - GitHub Actions Tutorial",
+    "desc": "Concepts de base et pipeline CI/CD avec Docker (YouTube).",
+    "type": "Vidéo",
+    "url": "https://www.youtube.com/watch?v=R8_veQiYBjI"
+   }
+  ]
+ },
+ {
+  "id": "devsecops",
+  "titre": "DevSecOps, vue d'ensemble",
+  "liens": [
+   {
+    "titre": "OWASP DevSecOps Guideline",
+    "desc": "Référentiel OWASP pour construire un pipeline DevSecOps.",
+    "type": "Guide",
+    "url": "https://github.com/OWASP/DevSecOpsGuideline"
+   },
+   {
+    "titre": "TechWorld with Nana - Complete DevSecOps Bootcamp",
+    "desc": "Panorama complet des pratiques DevSecOps (YouTube).",
+    "type": "Vidéo",
+    "url": "https://www.youtube.com/watch?v=cdb6ernButc"
+   }
+  ]
+ },
+ {
+  "id": "scan",
+  "titre": "Outils de scan",
+  "liens": [
+   {
+    "titre": "Semgrep",
+    "desc": "SAST multi-langage, avec un playground en ligne pour tester ses règles.",
+    "type": "Outil",
+    "url": "https://semgrep.dev/"
+   },
+   {
+    "titre": "Gitleaks",
+    "desc": "Détection de secrets (clés, tokens) dans le code et l'historique Git.",
+    "type": "Outil",
+    "url": "https://github.com/gitleaks/gitleaks"
+   },
+   {
+    "titre": "OWASP Dependency-Check",
+    "desc": "Identification des dépendances présentant des CVE connues.",
+    "type": "Outil",
+    "url": "https://owasp.org/www-project-dependency-check/"
+   },
+   {
+    "titre": "Bandit",
+    "desc": "SAST dédié au code Python.",
+    "type": "Outil",
+    "url": "https://bandit.readthedocs.io/en/latest/"
+   }
+  ]
+ },
+ {
+  "id": "labs",
+  "titre": "Labs pratiques",
+  "liens": [
+   {
+    "titre": "SadServers",
+    "desc": "Scénarios de dépannage Linux sur de vrais serveurs cassés, à réparer en temps limité.",
+    "type": "Lab",
+    "url": "https://sadservers.com/scenarios"
+   },
+   {
+    "titre": "OverTheWire - Bandit",
+    "desc": "Wargame progressif pour maîtriser la ligne de commande et les bases de la sécurité.",
+    "type": "Lab",
+    "url": "https://overthewire.org/wargames/bandit/"
+   },
+   {
+    "titre": "Killercoda",
+    "desc": "Environnements Linux et Kubernetes interactifs dans le navigateur.",
+    "type": "Lab",
+    "url": "https://killercoda.com/"
+   },
+   {
+    "titre": "roadmap.sh - DevOps",
+    "desc": "Feuille de route visuelle des compétences DevOps.",
+    "type": "Guide",
+    "url": "https://roadmap.sh/devops"
+   }
+  ]
+ },
+ {
+  "id": "sre",
+  "titre": "SRE et observabilité",
+  "liens": [
+   {
+    "titre": "Livres SRE de Google",
+    "desc": "Site Reliability Engineering, The Site Reliability Workbook, gratuits en ligne.",
+    "type": "Guide",
+    "url": "https://sre.google/books/"
+   },
+   {
+    "titre": "Prometheus - Overview",
+    "desc": "Modèle de données, PromQL et alerting.",
+    "type": "Doc officielle",
+    "url": "https://prometheus.io/docs/introduction/overview/"
+   },
+   {
+    "titre": "Documentation Grafana",
+    "desc": "Tableaux de bord, sources de données et alertes.",
+    "type": "Doc officielle",
+    "url": "https://grafana.com/docs/"
+   }
+  ]
+ },
+ {
+  "id": "soc",
+  "titre": "SOC et sécurité défensive",
+  "liens": [
+   {
+    "titre": "MITRE ATT&CK",
+    "desc": "Base de connaissances des tactiques et techniques des attaquants.",
+    "type": "Référence",
+    "url": "https://attack.mitre.org/"
+   },
+   {
+    "titre": "Sigma",
+    "desc": "Format générique de règles de détection, convertible vers les principaux SIEM.",
+    "type": "Outil",
+    "url": "https://github.com/SigmaHQ/sigma"
+   },
+   {
+    "titre": "Documentation Wazuh",
+    "desc": "SIEM / XDR open source : agents, règles, conformité.",
+    "type": "Doc officielle",
+    "url": "https://documentation.wazuh.com/"
+   }
+  ]
+ },
+ {
+  "id": "systeme",
+  "titre": "Programmation système",
+  "liens": [
+   {
+    "titre": "Beej's Guide to Network Programming",
+    "desc": "Le guide gratuit le plus accessible pour apprendre les sockets en C.",
+    "type": "Guide",
+    "url": "https://beej.us/guide/bgnet/"
+   },
+   {
+    "titre": "Operating Systems: Three Easy Pieces",
+    "desc": "Livre gratuit : virtualisation, concurrence et persistance, expliquées clairement.",
+    "type": "Guide",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+   },
+   {
+    "titre": "Linux man-pages",
+    "desc": "Les pages de manuel officielles des appels système et de la libc.",
+    "type": "Référence",
+    "url": "https://man7.org/linux/man-pages/"
+   },
+   {
+    "titre": "Compiler Explorer",
+    "desc": "Voir en direct l'assembleur produit par ton code.",
+    "type": "Outil",
+    "url": "https://godbolt.org/"
+   },
+   {
+    "titre": "The Rust Programming Language",
+    "desc": "Le livre officiel pour apprendre Rust.",
+    "type": "Doc officielle",
+    "url": "https://doc.rust-lang.org/book/"
+   }
+  ]
+ }
+]

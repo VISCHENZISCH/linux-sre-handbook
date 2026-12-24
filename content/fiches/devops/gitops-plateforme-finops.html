@@ -1,0 +1,26 @@
+<h2 id="s1">GitOps</h2>
+<p>Git est l'unique source de vérité pour l'infrastructure déclarative.</p>
+<div class="arch-box">
+Code Push → Git Repository → ArgoCD Operator → Kubernetes Auto-Sync
+</div>
+<div class="note info">
+<strong>Principe Clé</strong> : Réconciliation continue automatique entre l'état décrit dans Git et l'état
+réel de l'infrastructure.
+</div>
+
+<h2 id="s2">Platform Engineering</h2>
+<p>Création d'un portail interne des développeurs (IDP) pour autonomiser les équipes produit.</p>
+<div class="card">
+<h4>Golden Paths (Chemins pavés)</h4>
+<p>Fournir des templates prêts à l'emploi (bases de données, microservices) entièrement configurés avec les
+normes de l'entreprise.</p>
+</div>
+
+<h2 id="s3">FinOps</h2>
+<p>Optimisation continue des coûts cloud sans sacrifier les performances.</p>
+<ul>
+<li><strong>Right-sizing</strong> : Ajuster la taille des instances CPU/RAM aux besoins réels.</li>
+<li><strong>Gestion des ressources orphelines</strong> : Disques non attachés, adresses IP flottantes non utilisées.</li>
+<li><strong>Instances Spot</strong> : Utilisation de serveurs éphémères remisés jusqu'à 90%.</li>
+</ul>
+

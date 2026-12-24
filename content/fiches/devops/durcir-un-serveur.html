@@ -1,0 +1,35 @@
+<h2 id="s1">SSH, pare-feu et Fail2Ban</h2>
+<p>Réduire la surface d'attaque par le durcissement système et applicatif.</p>
+<h3>SSH Hardening</h3>
+<pre class="ssh"><code><span class="c-comment"># /etc/ssh/sshd_config</span>
+PermitRootLogin <span class="c-red">no</span>
+PasswordAuthentication <span class="c-red">no</span>
+Port <span class="c-number">2222</span>
+AllowUsers <span class="c-string">deployer admin</span></code></pre>
+<div class="two-col">
+<div class="card">
+<h4>Firewall (UFW)</h4>
+<pre><code><span class="c-prompt">#</span> ufw default deny incoming
+<span class="c-prompt">#</span> ufw allow 2222/tcp
+<span class="c-prompt">#</span> ufw allow 80,443/tcp
+<span class="c-prompt">#</span> ufw enable</code></pre>
+</div>
+<div class="card">
+<h4>Fail2Ban</h4>
+<pre><code><span class="c-prompt">#</span> apt install fail2ban
+<span class="c-comment"># Protection contre le brute force</span>
+<span class="c-prompt">#</span> fail2ban-client status sshd</code></pre>
+</div>
+</div>
+<div class="card">
+<h4>
+Standards &amp; Outils de Hardening
+</h4>
+<ul>
+<li><a href="https://www.cisecurity.org/cis-benchmarks" rel="noopener" target="_blank">CIS Benchmarks</a> - Normes de durcissement universelles reconnues par l'industrie (Linux, K8s, Cloud).</li>
+<li><a href="https://cisofy.com/lynis/" rel="noopener" target="_blank">Lynis Audit Tool</a> - Outil open source d'audit de sécurité et de durcissement Linux.</li>
+<li><a href="https://madaidans-insecurities.github.io/guides/linux-hardening.html" rel="noopener" target="_blank">Linux Hardening Guide</a> - Guide technique complet sur la protection du noyau.</li>
+<li><strong>NIST SP 800-123</strong> - Recommandations fédérales américaines pour la sécurité des serveurs généraux.</li>
+</ul>
+</div>
+

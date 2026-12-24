@@ -1,0 +1,22 @@
+<h2 id="s1">Régler sysctl</h2>
+<p>Le noyau Linux par défaut utilise des réglages généralistes. Pour les serveurs à forte charge, certaines variables sysctl doivent être ajustées.</p>
+<h3>Kernel Tuning (sysctl)</h3>
+<p>Optimisez la gestion de la mémoire virtuelle, le nombre maximal de descripteurs de fichiers ouverts et la rétention de socket.</p>
+<pre class="sysctl"><code><span class="c-comment"># /etc/sysctl.conf</span>
+fs.file-max = <span class="c-number">2097152</span>
+vm.swappiness = <span class="c-number">10</span>
+vm.dirty_background_ratio = <span class="c-number">5</span>
+vm.dirty_ratio = <span class="c-number">10</span></code></pre>
+<p>Pour appliquer les modifications immédiatement sans redémarrer :</p>
+<pre><code><span class="c-prompt">admin@srv:~$</span> <span class="c-keyword">sudo</span> sysctl -p</code></pre>
+<div class="two-col">
+<div class="card">
+<h4>SWAP (Mémoire d'échange)</h4>
+<p>Définir le swappiness à 10 indique au système de préférer conserver les pages en RAM physique, évitant l'écroulement des performances causé par les disques.</p>
+</div>
+<div class="card">
+<h4>File Descriptors</h4>
+<p>Chaque connexion socket ouverte dans Nginx ou HAProxy utilise un descripteur de fichier. L’erreur « Too many open files » vient le plus souvent de la limite du processus : augmentez <code>LimitNOFILE</code> dans l’unité systemd, puis <code>fs.file-max</code> si la limite globale est atteinte.</p>
+</div>
+</div>
+

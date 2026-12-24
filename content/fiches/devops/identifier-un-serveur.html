@@ -1,0 +1,30 @@
+<h2 id="s1">Ports et processus</h2>
+<p>Identifier la mission du serveur en analysant les ports ouverts et les processus qui les écoutent.</p>
+<details open="">
+<summary>Commandes de diagnostic réseau</summary>
+<div class="solution-body">
+<pre><code><span class="c-prompt">admin@srv:~$</span> <span class="c-keyword">sudo</span> ss -tlpn        <span class="c-comment"># ports en écoute (moderne)</span>
+<span class="c-prompt">admin@srv:~$</span> <span class="c-keyword">sudo</span> netstat -tlpn   <span class="c-comment"># ancienne commande</span>
+<span class="c-prompt">admin@srv:~$</span> <span class="c-keyword">sudo</span> ps auxf         <span class="c-comment"># processus en arbre</span></code></pre>
+<p>Exemple de résultat analysé :</p>
+<pre><code>Proto  Local Address       State   PID/Program
+tcp    0.0.0.0:22          LISTEN  601/sshd
+tcp    127.0.0.1:5432      LISTEN  625/postgres
+tcp    0.0.0.0:8000        LISTEN  885/haproxy</code></pre>
+<div class="note info">
+<strong>Analyse :</strong> Le serveur expose un service <strong>SSH</strong> (22) et un
+<strong>HAProxy</strong> (8000). Il fait donc office de Load Balancer. Une base
+<strong>PostgreSQL</strong> tourne localement.
+</div>
+</div>
+</details>
+
+<h2 id="s2">Suivre la chaîne applicative</h2>
+<p>Comprendre l'interaction entre les différents services installés (Systemd, Docker, scripts).</p>
+<div class="arch-box">
+Client → HAProxy (:8000) → Webapp Python (:9000) → PostgreSQL (:5432)
+</div>
+<pre><code><span class="c-prompt">admin@srv:~$</span> <span class="c-keyword">sudo</span> systemctl status webapp
+<span class="c-prompt">admin@srv:~$</span> <span class="c-keyword">docker</span> ps -a
+<span class="c-prompt">admin@srv:~$</span> <span class="c-keyword">cat</span> /home/admin/.env</code></pre>
+

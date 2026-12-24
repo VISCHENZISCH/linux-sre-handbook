@@ -1,34 +1,34 @@
-# Bastion
+# OpenBook
 
-Handbook d'administration système Linux, SRE, DevOps et (bientôt) SOC.
-
-## Contenu
-
-| Page | Sujet |
-| --- | --- |
-| `index.html` | Introduction, types de serveurs, principes SRE |
-| `diagnostic.html` | Revue pratique : caractériser un serveur, ressources, logs |
-| `admin.html` | Sécurité, paquets, systemd, réseau, stockage, monitoring |
-| `maintenance.html` | Maintenance planifiée, gestion technique, sauvegarde et PRA/PCA |
-| `architecture.html` | Conteneurs, haute disponibilité, IaC, cloud |
-| `performance.html` | Performance, tuning et dépannage avancé |
-| `pratiques.html` | SRE, GitOps, DevSecOps, Platform Engineering, FinOps, observabilité |
-| `kubernetes.html` | Commandes kubectl, manifests YAML, Kubernetes vs Docker |
-| `reference.html` | Questions d'entretien et feuille de route |
-| `ressources.html` | Ressources d'apprentissage et labs pratiques |
+Fiches courtes, questions d'entretien et jargon expliqué pour quatre métiers : DevOps et SRE, DevSecOps, SOC Analyst et programmation système.
 
 ## Lancer en local
 
-Site statique, sans build :
+Il faut Node.js 20.9 ou plus récent.
 
 ```bash
-python3 -m http.server 8000
+npm install
+npm run dev
 ```
 
-Puis ouvrir http://localhost:8000.
+Puis ouvrir http://localhost:3000. `npm run build` vérifie les types et génère toutes les pages.
+
+## Ajouter du contenu
+
+| Pour ajouter | Modifier |
+| --- | --- |
+| Une fiche | Créer `content/fiches/<domaine>/<slug>.md`, puis la déclarer dans `lib/domaines.ts` |
+| Une question | `lib/questions.ts` |
+| Un terme | `lib/jargon.ts` |
+| Une ressource | `lib/ressources.json` |
+| Une étape de parcours | `app/parcours/page.tsx` |
+
+La recherche, les compteurs et les sommaires se mettent à jour seuls.
 
 ## Structure
 
-- `css/` : `variables.css` (tokens, thèmes clair/sombre), `base.css`, `layout.css`, `components.css`
-- `js/script.js` : thème, menu mobile, scrollspy, bouton copier
-- `img/` : illustrations SVG des bannières
+- `app/` : pages Next.js et styles (`globals.css`, couleurs en tête de fichier)
+- `components/` : logo, en-tête, recherche, quiz, listes filtrables
+- `content/fiches/` : texte des fiches, en Markdown ou en HTML pour celles de l'ancien site
+- `public/illustrations/` : illustrations SVG originales
+- `next.config.ts` : redirections des anciennes adresses `.html`

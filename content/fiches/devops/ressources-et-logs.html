@@ -1,0 +1,29 @@
+<h2 id="s1">Mesurer les ressources</h2>
+<p>Mesurer la charge du système (CPU, RAM, Disque) pour identifier les goulots d'étranglement.</p>
+<div class="two-col">
+<div class="card">
+<h4>CPU &amp; Mémoire</h4>
+<pre><code><span class="c-prompt">admin@srv:~$</span> htop
+<span class="c-prompt">admin@srv:~$</span> uptime
+<span class="c-prompt">admin@srv:~$</span> <span class="c-keyword">free</span> -m</code></pre>
+</div>
+<div class="card">
+<h4>Stockage I/O</h4>
+<pre><code><span class="c-prompt">admin@srv:~$</span> <span class="c-keyword">df</span> -h
+<span class="c-prompt">admin@srv:~$</span> <span class="c-keyword">lsblk</span>
+<span class="c-prompt">admin@srv:~$</span> <span class="c-keyword">sudo</span> iotop</code></pre>
+</div>
+</div>
+<div class="callout danger">
+<div class="callout-body">
+<strong>Alerte OOM :</strong> Si vous voyez un processus tué mystérieusement, vérifiez le kernel log :
+<code>dmesg | grep -i "out of memory"</code>.
+</div>
+</div>
+
+<h2 id="s2">Lire les logs</h2>
+<p>La source ultime de vérité pour diagnostiquer les erreurs applicatives et système.</p>
+<pre><code><span class="c-prompt">admin@srv:~$</span> <span class="c-keyword">sudo</span> journalctl -u webapp -f
+<span class="c-prompt">admin@srv:~$</span> <span class="c-keyword">sudo</span> journalctl -p err --since <span class="c-string">"1 hour ago"</span>
+<span class="c-prompt">admin@srv:~$</span> <span class="c-keyword">tail</span> -f /var/log/syslog</code></pre>
+

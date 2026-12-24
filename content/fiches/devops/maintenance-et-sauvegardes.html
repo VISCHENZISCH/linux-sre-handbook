@@ -1,0 +1,79 @@
+<h2 id="s1">Le calendrier de maintenance</h2>
+<p>Une maintenance rigoureuse prévient les pannes critiques et assure la longévité de l'infrastructure.</p>
+<div class="maint-grid">
+<div class="maint-card daily">
+<h4>Quotidien</h4>
+<ul>
+<li>Vérification des sauvegardes</li>
+<li>Analyse des logs d'erreurs critiques</li>
+<li>Surveillance des alertes monitoring</li>
+</ul>
+</div>
+<div class="maint-card weekly">
+<h4>Hebdomadaire</h4>
+<ul>
+<li>Mises à jour de sécurité (staging)</li>
+<li>Rapport d'utilisation des ressources</li>
+<li>Nettoyage des fichiers temporaires</li>
+</ul>
+</div>
+<div class="maint-card monthly">
+<h4>Mensuel</h4>
+<ul>
+<li>Test de restauration des backups</li>
+<li>Audit de sécurité (Lynis)</li>
+<li>Optimisation des bases de données</li>
+</ul>
+</div>
+</div>
+
+<h2 id="s2">Inventaire et documentation</h2>
+<p>L'administration efficace passe par une documentation à jour et des procédures standardisées.</p>
+<div class="card">
+<h4>CMDB &amp; Inventaire</h4>
+<p>Gardez une trace de chaque machine : specs, rôle, propriétaire technique et criticité.</p>
+</div>
+
+<h2 id="s3">Sauvegarde, PRA et PCA</h2>
+<p>La règle d'or : <strong>3-2-1</strong> (3 copies, 2 supports, 1 hors-site).</p>
+<div class="two-col">
+<div class="card">
+<h4>RTO (Recovery Time Objective)</h4>
+<p>Temps maximum acceptable pour rétablir le service après une panne.</p>
+</div>
+<div class="card">
+<h4>RPO (Recovery Point Objective)</h4>
+<p>Perte de données maximale acceptable (ex: 1 heure de données).</p>
+</div>
+</div>
+<h3>Script Automatisé de Sauvegarde (Backup Shell)</h3>
+<p>Un administrateur système professionnel utilise des scripts automatisés lancés par Cron pour garantir la régularité des backups.</p>
+<pre class="python"><code><span class="c-comment">#!/bin/bash</span>
+<span class="c-comment"># Script de backup système et base de données</span>
+set -euo pipefail  # arrêter le script à la première erreur
+BACKUP_DIR=<span class="c-string">"/backup"</span>
+DATE=$(date +<span class="c-string">"%Y-%m-%d"</span>)
+FILENAME=<span class="c-string">"backup-$DATE.tar.gz"</span>
+
+<span class="c-comment"># Création du dossier temporaire de backup</span>
+mkdir -p $BACKUP_DIR
+
+<span class="c-comment"># Backup de la DB PostgreSQL</span>
+pg_dumpall -U postgres | gzip &gt; $BACKUP_DIR/db-$DATE.sql.gz
+
+<span class="c-comment"># Archivage des fichiers de configurations importants</span>
+tar -czf $BACKUP_DIR/$FILENAME /etc/nginx /etc/ssh /etc/systemd/system
+
+<span class="c-comment"># Synchro vers un espace de stockage externe (S3 / SFTP)</span>
+rsync -avz $BACKUP_DIR/ backup-user@remote-storage:/vault/</code></pre>
+<div class="card">
+<h4>
+Fiabilité &amp; Veille Technologique SRE
+</h4>
+<p>Pour rester informé des meilleures pratiques de résilience des systèmes et de gestion de crises :</p>
+<ul>
+<li><a href="https://sreweekly.com/" rel="noopener" target="_blank">SRE Weekly</a> - Newsletter hebdomadaire analysant les pannes réelles de l'industrie et les méthodes de remédiation.</li>
+<li><a href="https://sre.google/workbook/table-of-contents/" rel="noopener" target="_blank">The Site Reliability Workbook (Google)</a> - Guide pratique de mise en œuvre concrète des SLO, de la télémétrie et du failover automatique.</li>
+</ul>
+</div>
+
