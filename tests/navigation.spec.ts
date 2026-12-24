@@ -58,7 +58,8 @@ test.describe("sur téléphone", () => {
   test("l'en-tête s'efface en descendant et revient en remontant", async ({ page }) => {
     await page.goto("/devops/kubernetes", { waitUntil: "networkidle" });
     const bas = () => page.locator(".entete").evaluate((e) => e.getBoundingClientRect().bottom);
-    await page.evaluate(() => scrollTo(0, 900)); await expect.poll(bas).toBeLessThan(3);
+    // On descend par petits pas, comme un doigt : un seul saut passerait inaperçu si React n'est pas encore prêt
+    await page.evaluate(() => scrollTo(0, 900)); await expect.poll(async () => { await page.evaluate(() => scrollBy(0, 20)); return bas(); }).toBeLessThan(3);
     await page.evaluate(() => scrollTo(0, 700)); await expect.poll(bas).toBeGreaterThan(50);
   });
 

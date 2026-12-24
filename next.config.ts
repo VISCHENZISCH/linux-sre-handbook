@@ -25,7 +25,7 @@ const config: NextConfig = {
     ]);
   },
   async headers() {
-    return [{ source: "/(photos|logos)/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] }, { source: "/(.*)", headers: [
+    return [{ source: "/logos/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] }, { source: "/(.*)", headers: [
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "X-Frame-Options", value: "DENY" },
       { key: "Content-Security-Policy", value: csp },

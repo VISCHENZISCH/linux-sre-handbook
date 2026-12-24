@@ -21,7 +21,9 @@ export function Header() {
     if (deroulant.current) deroulant.current.open = true;
     setMenu(true);
   };
-  useEffect(fermer, [chemin]);
+  // On ferme en changeant de page, pas au chargement : le menu a pu être ouvert avant que React soit prêt
+  const cheminAvant = useRef(chemin);
+  useEffect(() => { if (cheminAvant.current !== chemin) { cheminAvant.current = chemin; fermer(); } }, [chemin]);
   // Sur mobile, l'en-tête s'efface quand on descend et revient dès qu'on remonte (voir --haut dans le CSS).
   useEffect(() => {
     let avant = scrollY;

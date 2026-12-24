@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="marque/logo-sombre.svg">
+  <img src="marque/logo-clair.svg" alt="OpenBook" width="300">
+</picture>
+
 # OpenBook
 
 Fiches courtes, questions d'entretien et jargon expliqué pour quatre métiers : DevOps et SRE, DevSecOps, SOC Analyst et programmation système.
@@ -50,11 +55,11 @@ Pour afficher un nom de fichier au-dessus d'un bloc de code, écris-le après le
 - `lib/terminal.ts` : couleurs des commandes. Programme en bleu, action en jaune, objet en violet
 - `lib/themes/` : ces trois thèmes. Ceux de Visual Studio et de One Dark Pro sont sous licence MIT, jointe à côté
 - `lib/logos.ts` et `public/logos/` : logos officiels des technologies, et la liste de ceux affichés pour chaque fiche. Fichiers tirés de Devicon (licence MIT) et de Simple Icons (CC0). Les marques appartiennent à leurs propriétaires
-- `public/photos/` : images d'ambiance originales, de 640 à 1920 px de large
-- `outils/photos/` : scènes Blender qui ont produit ces images
+- `app/illustrations/` : images des quatre domaines
 - `components/Reseaux.tsx` : liens LinkedIn, GitHub et WhatsApp du pied de page
 - `components/Sommaire.tsx` : sommaire d'une fiche, qui marque la partie en cours de lecture
 - `components/ListeRefs.tsx` : longues listes de liens, repliées sur téléphone
+- `marque/` : logo, photo de profil et bannières pour les réseaux
 - `app/manifest.ts` : nom et icônes quand on ajoute le site à l'écran d'accueil
 - `lib/progres.ts` et `lib/revision.ts` : fiches lues et révision espacée, gardées dans le navigateur
 - `lib/site.ts` : adresse publique, titres et aperçus. `SITE_URL` remplace l'adresse fournie par Vercel
@@ -66,4 +71,4 @@ Pour afficher un nom de fichier au-dessus d'un bloc de code, écris-le après le
 
 ## Licences
 
-Le code est sous licence MIT (`LICENSE`). Les textes de `content/`, les questions, le jargon et les images de `public/photos/` sont sous licence CC BY 4.0 (`content/LICENSE`). Les logos restent à leurs propriétaires. Les polices de `lib/polices/` sont sous licence OFL.
+Le code est sous licence MIT (`LICENSE`). Les textes de `content/`, les questions et le jargon sont sous licence CC BY 4.0 (`content/LICENSE`). Les logos restent à leurs propriétaires. Les polices de `lib/polices/` sont sous licence OFL.

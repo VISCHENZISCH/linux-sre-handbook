@@ -60,5 +60,5 @@ addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
   if (e.request.mode === "navigate" || u.pathname === "/recherche.json") e.respondWith(reseauDabord(e.request, PAGES, u.pathname));
-  else if (/^\/(_next\/static|logos|photos)\//.test(u.pathname)) e.respondWith(cacheDabord(e.request));
+  else if (/^\/(_next\/static|logos)\//.test(u.pathname)) e.respondWith(cacheDabord(e.request));
 });

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { marked } from "marked";
 import { Carte } from "@/components/Carte";
 import { CompteLues } from "@/components/Lecture";
-import { Photo } from "@/components/Photo";
+import { Illustration } from "@/components/Illustration";
 import { pageMeta } from "@/lib/site";
 import { domaines, fichesDe, getDomaine } from "@/lib/domaines";
 import { ancre, jargon } from "@/lib/jargon";
@@ -29,7 +29,7 @@ export default async function PageDomaine({ params }: P) {
       <section className={`tete filigrane ${d.id}`}><div className="cadre">
         <nav className="fil" aria-label="Fil d'Ariane"><Link href="/">Accueil</Link></nav>
         <div className="tete-ligne"><h1>{d.nom}</h1><div><p>{d.intro}</p><ul className="mesures">{mesures.map(([n, t]) => <li key={t}><strong>{n}</strong> {t}</li>)}<CompteLues cles={fichesDe(d).map((f) => `${d.id}/${f.slug}`)} /></ul></div></div>
-        <div className="tete-image" data-parallaxe><Photo nom={d.photo} sizes="(max-width: 1280px) 100vw, 1240px" priorite /></div>
+        <div className="tete-image"><Illustration id={d.id} /></div>
       </div></section>
       <div className="cadre section">
         {d.groupes.map((g) => (

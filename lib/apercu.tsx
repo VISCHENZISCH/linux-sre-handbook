@@ -15,7 +15,7 @@ const image = (svg: string | Buffer) => `data:image/svg+xml;base64,${Buffer.from
 export function apercu(titre: string, texte: string, logo?: Logo) {
   return new ImageResponse(
     <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px", background: "#ffffff", color: "#151515", borderBottom: "16px solid #08693a", fontFamily: "texte" }}>
-      <img src={image(svgLogo)} width={354} height={84} alt="" />
+      <img src={image(svgLogo)} width={324} height={84} alt="" />
       <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 56 }}>
         <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
           <div style={{ fontFamily: "titre", fontSize: titre.length > 24 ? 76 : 96, lineHeight: 1.05, letterSpacing: "-0.03em" }}>{titre}</div>

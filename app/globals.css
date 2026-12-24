@@ -22,11 +22,12 @@
   --entete: 74px;
   --haut: var(--entete); /* hauteur visible de l'en-tête : 0 quand il s'efface sur mobile */
   --champ-verre: rgb(12 50 32 / 0.1);
-  --onde-fond: #e6e8e7;
+  --onde-fond: #dfe4e1;
   --onde-trait: #fbfcfb;
-  --onde-veine: #cfd4d1;
-  --r: 6px;
-  --r-petit: 4px;
+  --onde-veine: #c5cdc8;
+  --r: 12px;
+  --r-petit: 8px;
+  --r-image: 16px;
   color-scheme: light;
 }
 [data-theme="dark"] {
@@ -44,8 +45,8 @@
   --sur-plein: #0d1f16;
   --champ-verre: rgb(255 255 255 / 0.14);
   --onde-fond: #232328;
-  --onde-trait: #46464e;
-  --onde-veine: #34343b;
+  --onde-trait: #50505a;
+  --onde-veine: #3b3b44;
   --ombre: 0 8px 28px rgb(0 0 0 / 0.55);
   --second: #35353c;
   --second-survol: #45454e;
@@ -80,22 +81,18 @@ code, pre, kbd { font-variant-ligatures: none; font-family: var(--f-code), monos
 .chapeau { max-width: 62ch; margin: 10px 0 28px; color: var(--discret); }
 .evitement { position: absolute; left: -999px; }
 .evitement:focus { left: 12px; top: 12px; z-index: 50; background: var(--fond); padding: 8px 14px; }
-.photo { display: block; overflow: hidden; background: var(--gris); }
-.photo img { width: 100%; height: 100%; object-fit: cover; }
 /* Texte posé sur une photo : le voile suit la hauteur du texte et se fond au-dessus. À 0,68 le blanc reste lisible même sur une page blanche. */
-.voile { z-index: 1; align-self: end; padding: 60px 18px 16px; border-radius: 0 0 var(--r) var(--r); color: #ffffff; background: linear-gradient(to top, rgb(8 12 10 / 0.82), rgb(8 12 10 / 0.68) calc(100% - 60px), transparent); }
-.volet, .affiche { display: grid; grid-template-columns: minmax(0, 1fr); border-radius: var(--r); background: #101412; }
-:is(.volet, .affiche) > * { grid-area: 1 / 1; }
+.voile { --monte: 130px; z-index: 1; align-self: end; padding: var(--monte) 18px 16px; border-radius: 0 0 var(--r-image) var(--r-image); color: #ffffff; background: linear-gradient(to top, rgb(14 14 15 / 0.84), rgb(14 14 15 / 0.68) calc(100% - var(--monte)), rgb(14 14 15 / 0.34) calc(100% - var(--monte) * 0.5), transparent); }
+.volet { display: grid; grid-template-columns: minmax(0, 1fr); border-radius: var(--r-image); background: #161617; }
+.volet > * { grid-area: 1 / 1; }
 
 /* En-tête */
 .entete { position: sticky; top: 0; z-index: 20; background: var(--fond); border-bottom: 1px solid var(--ligne); }
 .entete-ligne { display: flex; align-items: center; gap: 34px; min-height: var(--entete); }
 .entete-ligne > a { color: inherit; }
-.logo { display: block; width: 232px; height: auto; }
-.logo-livre { fill: #08693a; }
-.logo-pages { fill: #12944f; }
-:is([data-theme="dark"], .pied) .logo-livre { fill: #2fa56c; }
-:is([data-theme="dark"], .pied) .logo-pages { fill: #6fe3a4; }
+.logo { display: block; width: 212px; height: auto; }
+.logo-vert { fill: #08693a; }
+:is([data-theme="dark"], .pied) .logo-vert { fill: #6fd6a0; }
 .nav { display: flex; align-items: center; gap: 2px; }
 .nav > a, .nav summary { color: inherit; text-decoration: none; padding: 8px 12px; font-size: 1rem; font-weight: 550; border-radius: var(--r-petit); cursor: pointer; list-style: none; }
 .nav summary::-webkit-details-marker { display: none; }
@@ -146,34 +143,34 @@ code, pre, kbd { font-variant-ligatures: none; font-family: var(--f-code), monos
 :is(.bouton.clair, .choix :is(button, a), .nuage a, .quiz-pas .icone, .recherche-corps > .fermer):hover { background: var(--second-survol); }
 
 /* Accueil : un titre large, une recherche, puis quatre volets qui s'ouvrent */
-.accueil { padding: clamp(28px, 3.4vw, 48px) 0 clamp(20px, 2.5vw, 36px); }
-/* Filigrane en deux calques (outils/photos/filigranes.py) : les vagues organiques et les tirets, puis les sinusoïdes, la colline claire et les logos. Tout s'efface vers le bas. */
-.filigrane { position: relative; z-index: 1; background: linear-gradient(var(--onde-fond) 60%, var(--fond)); }
-.filigrane::before, .filigrane::after { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; background: var(--onde-trait); mask: url("./filigranes/accueil.svg") top center / 2400px auto no-repeat, linear-gradient(#000 60%, transparent); mask-composite: intersect; }
+.accueil { --image: clamp(290px, 44vh, 450px); --bas: clamp(20px, 2.5vw, 36px); padding: clamp(28px, 3.4vw, 48px) 0 var(--bas); }
+/* Filigrane en deux calques : les vagues organiques et les tirets, puis les sinusoïdes, la colline claire et les logos. Le dessin s'efface juste avant les images (--image est leur hauteur) : rien ne passe derrière elles ni entre elles. */
+.filigrane { --efface: linear-gradient(#000 calc(100% - var(--image) - var(--bas, 0px) - 64px), transparent calc(100% - var(--image) - var(--bas, 0px) - 6px)); position: relative; z-index: 1; background: linear-gradient(var(--onde-fond) 60%, var(--fond)); }
+.filigrane::before, .filigrane::after { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; background: var(--onde-trait); mask: url("./filigranes/accueil.svg") top center / 2400px auto no-repeat, var(--efface); mask-composite: intersect; }
 :root:not([data-theme="dark"]) .filigrane { --champ-verre: rgb(255 255 255 / 0.6); }
-.filigrane::after { background: var(--onde-veine); mask-image: url("./filigranes/fond.svg"), linear-gradient(#000 60%, transparent); }
+.filigrane::after { background: var(--onde-veine); mask-image: url("./filigranes/fond.svg"), var(--efface); }
 /* Un halo flou, de la couleur du fond, derrière chaque texte seulement : les mots sont nets, le dessin reste intact autour */
 .filigrane :is(h1, .accueil-ligne > p, .tete-ligne p, .mesures, .fil a) { position: relative; width: fit-content; }
 .filigrane :is(h1, .accueil-ligne > p, .tete-ligne p, .mesures, .fil a)::before { content: ""; position: absolute; inset: -4px -12px; z-index: -1; border-radius: 16px; background: var(--onde-fond); opacity: 0.92; filter: blur(9px); pointer-events: none; }
 /* Titre sur deux lignes : sans cela, sa boîte et son halo prendraient toute la largeur et couvriraient le logo */
 @media (max-width: 600px), (min-width: 1001px) { .filigrane.systeme h1 { width: min-content; } }
 @media (max-width: 600px) { .filigrane .tete-ligne .mesures::before { content: none; } }
-.filigrane.devops::before { mask-image: url("./filigranes/devops.svg"), linear-gradient(#000 60%, transparent); }
-.filigrane.devsecops::before { mask-image: url("./filigranes/devsecops.svg"), linear-gradient(#000 60%, transparent); }
-.filigrane.soc::before { mask-image: url("./filigranes/soc.svg"), linear-gradient(#000 60%, transparent); }
-.filigrane.systeme::before { mask-image: url("./filigranes/systeme.svg"), linear-gradient(#000 60%, transparent); }
+.filigrane.devops::before { mask-image: url("./filigranes/devops.svg"), var(--efface); }
+.filigrane.devsecops::before { mask-image: url("./filigranes/devsecops.svg"), var(--efface); }
+.filigrane.soc::before { mask-image: url("./filigranes/soc.svg"), var(--efface); }
+.filigrane.systeme::before { mask-image: url("./filigranes/systeme.svg"), var(--efface); }
 .accueil h1 { font-size: clamp(2.15rem, min(4.6vw, 11vh), 4rem); font-weight: 850; line-height: 0.95; letter-spacing: -0.045em; text-wrap: wrap; margin-left: -0.05em; }
 .accueil h1 span { display: inline-block; }
 .accueil-ligne { position: relative; z-index: 5; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 20px 56px; align-items: center; margin-top: clamp(18px, 2vw, 28px); }
 .accueil-ligne p { font-size: 1.2rem; line-height: 1.5; color: var(--discret); max-width: 50ch; }
 /* La même barre partout, recherche et filtres */
 /* Deux blocs côte à côte dans un contour de verre : une bande translucide de 4 px, sans trait ni ombre */
-.champ { position: relative; display: flex; width: 100%; max-width: 440px; height: 56px; padding: 4px; border-radius: 8px; background: var(--champ-verre); backdrop-filter: blur(8px); color: #151515; transition: box-shadow 0.2s; }
+.champ { position: relative; display: flex; width: 100%; max-width: 440px; height: 56px; padding: 4px; border-radius: 12px; background: var(--champ-verre); backdrop-filter: blur(8px); color: #151515; transition: box-shadow 0.2s; }
 .champ:focus-within { box-shadow: 0 0 0 2px var(--accent); }
-.champ input { flex: 1; min-width: 0; height: 100%; padding: 0 14px 0 16px; border: 0; border-radius: 5px 0 0 5px; background: #ffffff; color-scheme: light; font-size: 1.05rem; outline: 0; appearance: none; text-overflow: ellipsis; }
+.champ input { flex: 1; min-width: 0; height: 100%; padding: 0 14px 0 16px; border: 0; border-radius: 8px 0 0 8px; background: #ffffff; color-scheme: light; font-size: 1.05rem; outline: 0; appearance: none; text-overflow: ellipsis; }
 .champ input::placeholder { color: #5c5c5c; opacity: 1; }
 .champ input::-webkit-search-cancel-button { display: none; }
-.champ-loupe { flex: none; width: 58px; height: 100%; padding: 0; display: grid; place-items: center; border: 0; border-radius: 0 5px 5px 0; background: var(--plein); color: var(--sur-plein); cursor: pointer; transition: background 0.2s; }
+.champ-loupe { flex: none; width: 58px; height: 100%; padding: 0; display: grid; place-items: center; border: 0; border-radius: 0 8px 8px 0; background: var(--plein); color: var(--sur-plein); cursor: pointer; transition: background 0.2s; }
 svg.trait-epais :is(circle, path) { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: butt; }
 .champ-loupe:hover { background: var(--plein-survol); }
 .champ-loupe:focus-visible { outline-offset: -6px; outline-color: currentColor; }
@@ -183,8 +180,7 @@ svg.trait-epais :is(circle, path) { fill: none; stroke: currentColor; stroke-wid
 .volet:first-child, .volet:is(:hover, :focus-within) { flex-grow: 2.4; }
 @media (max-width: 1299px) { .volet:first-child, .volet:is(:hover, :focus-within) { flex-grow: 2; } }
 .volets:has(.volet:not(:first-child):is(:hover, :focus-within)) .volet:first-child { flex-grow: 1; }
-.volet-image { position: relative; height: clamp(250px, 41vh, 430px); overflow: hidden; border-radius: var(--r); background: var(--gris); }
-.volet-image .photo { position: absolute; left: 50%; top: -60px; bottom: 0; width: 800px; translate: -50% 0; background: none; }
+.volet-image { position: relative; height: var(--image); overflow: hidden; border-radius: var(--r-image); background: #161617; }
 .volet-texte { overflow: hidden; white-space: nowrap; }
 .volet h2 { font-size: clamp(1rem, 1.77vw - 2px, 1.2rem); letter-spacing: -0.02em; white-space: normal; }
 .volet h2 a { color: inherit; text-decoration: none; }
@@ -196,19 +192,26 @@ svg.trait-epais :is(circle, path) { fill: none; stroke: currentColor; stroke-wid
 .volet p { opacity: 0; transition: opacity 0.25s; }
 .volet:first-child p, .volet:is(:hover, :focus-within) p { opacity: 1; transition-delay: 0.2s; }
 .volets:has(.volet:not(:first-child):is(:hover, :focus-within)) .volet:first-child p { opacity: 0; transition-delay: 0s; }
-/* Chaque volet fermé cadre le sujet de sa photo */
-.volet:nth-child(2) .photo { translate: -58% 0; }
-.volet:nth-child(3) .photo { translate: -48% 0; }
-.volet:nth-child(4) .photo { translate: -53% 0; }
 
 /* Page d'un domaine */
-.tete { padding-top: clamp(28px, 3.5vw, 48px); }
+.tete { --image: clamp(200px, 27vw, 350px); padding-top: clamp(28px, 3.5vw, 48px); }
 .tete-ligne { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px 56px; align-items: end; }
 @media (min-width: 1001px) { .tete-ligne > div { padding-top: 34px; } } /* la place des logos du filigrane */
 .tete h1 { font-size: clamp(2.5rem, 1.4rem + 4vw, 4.6rem); line-height: 1; letter-spacing: -0.035em; }
 .tete p { font-size: 1.2rem; line-height: 1.5; color: var(--discret); }
-.tete-image { position: relative; height: clamp(200px, 27vw, 350px); margin-top: 32px; overflow: hidden; border-radius: var(--r); background: var(--gris); }
-.tete-image .photo { position: absolute; inset: -60px 0 0; }
+.tete-image { position: relative; height: var(--image); margin-top: 32px; overflow: hidden; border-radius: var(--r-image); background: #161617; }
+/* Image d'un domaine, sur un fond gris noir */
+.illustration { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, #2b2b2d, #161617 72%); }
+.illustration img { width: 100%; height: 100%; }
+.volet .illustration img, .tete-image .illustration img { object-fit: cover; object-position: 50% 45%; }
+/* Voile gris noir sur les images, léger au centre et plus dense vers les bords */
+.illustration::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 48%, rgb(20 20 21 / 0.04), rgb(20 20 21 / 0.5) 90%); }
+/* Dans un large bandeau, l'image garde à peu près sa vraie taille : étirée, elle serait floue. Ses côtés se fondent dans le gris noir. */
+@media (min-width: 601px) {
+  .tete-image .illustration { display: grid; justify-items: center; }
+  .tete-image .illustration img { width: min(100%, 760px); min-height: 0; mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+  .tete-image .illustration.devsecops img { width: auto; } /* entière, pour garder ses trois mots */
+}
 .mesures { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 14px; color: var(--discret); }
 .mesures strong { color: var(--encre); font-weight: 700; }
 .fil { display: flex; flex-wrap: wrap; gap: 0 10px; margin-bottom: 14px; }
@@ -299,13 +302,13 @@ svg.trait-epais :is(circle, path) { fill: none; stroke: currentColor; stroke-wid
 
 .duo { display: grid; grid-template-columns: 0.75fr 1.25fr; gap: 64px; }
 .duo.egal { grid-template-columns: 1fr 1fr; align-items: center; }
-.affiche .photo { aspect-ratio: 4 / 3; border-radius: var(--r); }
-.affiche p { margin-top: 6px; max-width: 48ch; }
 /* Carte à fond dessiné : le motif dessous, un voile côté texte, puis le texte. Même vert profond dans les deux thèmes. */
-.affiche-motif { position: relative; isolation: isolate; overflow: hidden; padding: clamp(24px, 3.6vw, 44px); border-radius: var(--r); background: #062a1a; color: #ffffff; }
+.affiche-motif { position: relative; isolation: isolate; overflow: hidden; padding: clamp(24px, 3.6vw, 44px); border-radius: var(--r-image); background: #062a1a; color: #ffffff; }
 .motif { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
 .affiche-motif::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(95deg, #062a1a 20%, rgb(6 42 26 / 0.7) 40%, transparent 62%); }
 .duo > .affiche-motif::before { background: linear-gradient(170deg, #062a1a 34%, rgb(6 42 26 / 0.6) 52%, transparent 72%); }
+.duo.egal > .affiche-motif { align-self: stretch; min-height: 340px; }
+@media (min-width: 1001px) { .duo.egal > .affiche-motif::before { background: linear-gradient(95deg, #062a1a 30%, rgb(6 42 26 / 0.7) 52%, transparent 78%); } }
 .affiche-motif p { max-width: 40ch; margin: 10px 0 24px; }
 .affiche-motif .bouton, .affiche-motif .bouton:hover { background: #ffffff; color: #0d1f16; }
 .affiche-motif .bouton:hover { background: #d9f5e6; }
@@ -325,7 +328,14 @@ svg.trait-epais :is(circle, path) { fill: none; stroke: currentColor; stroke-wid
 .preuves li { display: flex; align-items: center; gap: 9px; }
 
 /* Pages intérieures */
-.ouverture { background: var(--gris); padding: clamp(36px, 4.5vw, 60px) 0; }
+.ouverture { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(var(--onde-fond) 40%, var(--fond)); padding: clamp(36px, 4.5vw, 60px) 0; }
+/* Le même filigrane que l'accueil, retourné : les vagues à droite, le texte au calme à gauche, et le symbole d'OpenBook */
+.ouverture::after { content: ""; position: absolute; inset: 0; z-index: -2; transform: scaleX(-1); pointer-events: none; background: var(--onde-veine); mask: url("./filigranes/fond.svg") top left / 2400px auto no-repeat, linear-gradient(100deg, #000 30%, transparent 62%), linear-gradient(#000 55%, transparent); mask-composite: intersect; }
+.ouverture::before { content: ""; position: absolute; z-index: -1; right: max(40px, 50% - 600px); top: 50%; width: clamp(120px, 13vw, 170px); aspect-ratio: 354 / 419; translate: 0 -50%; pointer-events: none; background: var(--onde-trait); mask: url("./filigranes/openbook.svg") center / contain no-repeat; }
+@media (max-width: 1000px) {
+  .ouverture::before { content: none; }
+  .ouverture::after { opacity: 0.6; mask-image: url("./filigranes/fond.svg"), linear-gradient(100deg, #000, transparent 48%), linear-gradient(#000 40%, transparent); }
+}
 .ouverture p { font-size: 1.2rem; line-height: 1.5; margin-top: 14px; max-width: 60ch; color: var(--discret); }
 .ouverture .note { font-size: 1rem; }
 .ouverture .choix { margin-top: 24px; }
@@ -516,8 +526,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
   .volets, .choix, .messages ul, .fiche-grille aside nav { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; }
   .volets { gap: 14px; scroll-snap-type: x mandatory; }
   .volet:nth-child(n) { flex: 0 0 min(78vw, 420px); scroll-snap-align: start; }
-  .volet-image { height: min(58vw, 320px); }
-  .volet:nth-child(n) .photo { width: 100%; translate: -50% 0; }
+  .accueil { --image: min(74vw, 400px); }
   .volet:nth-child(n) p { opacity: 1 !important; }
   .volet-texte { white-space: normal; }
   .volet h2 { font-size: 1.2rem; }
@@ -549,7 +558,6 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
   :is(.code, .editeur), :is(.code, .editeur):hover { box-shadow: none; }
   :is(.code, .editeur)::after { content: none; }
   .fond-gris { background: linear-gradient(var(--fond), var(--gris) 140px calc(100% - 140px), var(--fond)); }
-  .affiche .photo { aspect-ratio: 16 / 9; }
   .duo > .affiche-motif::before { background: linear-gradient(95deg, #062a1a 20%, rgb(6 42 26 / 0.7) 40%, transparent 62%); }
 
   .fiche-grille aside strong { display: none; }
@@ -740,7 +748,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
   h3 { font-size: 1.12rem; }
   .section { padding-block: 30px; }
   .sans-haut { padding-top: 0; }
-  .accueil { padding: 20px 0 14px; }
+  .accueil { --bas: 14px; padding-top: 20px; }
   .filigrane::before, .filigrane::after { mask-size: 1440px auto, auto; mask-position: calc(100% + 680px) -30px, 0 0; }
   .accueil.filigrane::before, .accueil.filigrane::after { mask-position: calc(100% + 715px) -30px, 0 0; } /* le titre prend toute la largeur : le logo reste hors du cadre */
   .accueil-ligne { gap: 14px; margin-top: 12px; }
@@ -750,13 +758,13 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
   .ouverture .choix { margin-top: 16px; }
   .chapeau { margin: 6px 0 18px; }
   .tete { padding-top: 16px; }
-  .tete-image { height: 56vw; margin-top: 18px; }
+  .tete { --image: 56vw; }
+  .tete-image { margin-top: 18px; }
 
   .volets { gap: 10px; margin-top: 18px; }
   .volet:nth-child(n) { flex-basis: 84vw; }
-  .volet-image { height: 66vw; }
-  .voile { padding: 52px 14px 12px; }
-  .affiche .photo { aspect-ratio: 4 / 3; }
+  .accueil { --image: 84vw; }
+  .voile { --monte: 110px; padding: var(--monte) 14px 12px; }
   .volet h2 { font-size: 1.1rem; }
 
   .carte.carte { grid-template-columns: 30px minmax(0, 1fr) 8px; gap: 1px 13px; padding: 10px 2px 11px 24px; }
@@ -811,7 +819,6 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
 @keyframes fondu { from { opacity: 0; } }
 @keyframes leve { from { clip-path: inset(0 0 100% 0); transform: translateY(40%); } to { clip-path: inset(-20%); } }
 @keyframes ouvre { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(-10px); } }
-@keyframes devoile { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
 @keyframes recule { from { transform: scale(1.14); } }
 @keyframes avance { to { transform: scaleX(1); } }
 /* Mobile et tablette : des onglets en texte, sans fond ni bordure. L'actif est vert, avec un trait court dessous. */
@@ -824,16 +831,18 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
   .messages li button[aria-pressed="true"], .choix [aria-pressed="true"], .fiche-grille aside a[aria-current] { color: var(--accent); }
   .quiz-pas .icone { background: none; }
   .messages li [aria-pressed="true"] span { color: var(--discret); }
-  :is(.messages li button, .choix button, .fiche-grille aside a, .editeur-liste button)::after { content: ""; position: absolute; inset: auto 0 2px; height: 3px; border-radius: 3px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  :is(.messages li button, .choix button, .fiche-grille aside a, .editeur-liste button)::after { content: ""; position: absolute; inset: auto 0 2px; height: 3px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1); }
   :is(.messages li, .choix, .editeur-liste) [aria-pressed="true"]::after, .fiche-grille aside a[aria-current]::after { transform: none; }
-  :is(.messages li button, .choix button, .fiche-grille aside a, .editeur-liste button):focus-visible { outline-offset: -2px; border-radius: var(--r-petit); }
+  :is(.messages li button, .choix button, .fiche-grille aside a, .editeur-liste button):focus-visible { outline-offset: -2px; }
   /* Le bord droit s'efface : on voit que la liste continue, sans mot coupé net */
+  .fiche-grille aside nav { padding-right: 52px; mask-image: linear-gradient(90deg, #000 calc(100% - 52px), transparent); }
+  .code pre { padding-right: 34px; mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); }
   .messages ul, .choix { padding-right: 52px; mask-image: linear-gradient(90deg, #000 calc(100% - 52px), transparent); }
   .editeur-liste { gap: 22px; padding: 4px 16px 0; }
   .editeur-liste button, .editeur-liste button:hover, .editeur-liste [aria-pressed="true"], .editeur-liste [aria-pressed="true"]:hover { background: none; }
   .editeur-liste [aria-pressed="true"]::after { background: #6fd6a0; }
   .nuage { gap: 2px 20px; }
-  .nuage a { min-height: 40px; padding: 6px 0; }
+  .nuage a { min-height: 40px; padding: 6px 0; border-radius: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .accueil h1 span { animation: leve 0.8s cubic-bezier(0.2, 0.8, 0.1, 1) backwards; }
@@ -846,7 +855,6 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
   .ouverture .cadre { animation: monte 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
   .arrive { animation: monte 0.32s ease-out; }
   @supports (animation-timeline: view()) {
-    .affiche { animation: devoile linear backwards; animation-timeline: view(); animation-range: entry 0% entry 75%; }
     .editeur { animation: monte linear backwards; animation-timeline: view(); animation-range: entry 0% entry 35%; }
   }
 }

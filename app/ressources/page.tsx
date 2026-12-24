@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <div className="ouverture fine"><div className="cadre"><h1>Sources et ressources</h1>
-        <p>{Object.keys(sources).length} pages de référence, rangées par domaine, puis de quoi pratiquer. Beaucoup sont en anglais : c'est aussi la langue de tes futurs messages d'erreur.</p>
+        <p>{Object.keys(sources).length} pages de référence, rangées par domaine, puis de quoi pratiquer. Beaucoup sont en anglais : c'est aussi la langue de tes futurs messages d'erreur.</p>
         <nav className="choix" aria-label="Aller à">{ordre.map((t) => <a key={t} href={`#src-${t}`}>{themes[t]}</a>)}<a href="#pratiquer">Pratiquer</a></nav></div></div>
       <div className="cadre section">
         {ordre.map((t) => (
