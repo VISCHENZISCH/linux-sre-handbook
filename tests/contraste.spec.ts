@@ -15,7 +15,8 @@ const faibles = () => {
   }
   return [...mal];
 };
-for (const theme of ["light", "dark"] as const) test(`contraste suffisant, thème ${theme}`, async ({ page }) => {
+for (const [ecran, width] of [["ordinateur", 1360], ["téléphone", 390]] as const) for (const theme of ["light", "dark"] as const) test(`contraste suffisant sur ${ecran}, thème ${theme}`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 844 });
   await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
   await page.addInitScript(() => { localStorage.setItem("fiches-lues", '["devops/docker"]'); localStorage.setItem("questions-sues", '["zombie"]'); localStorage.setItem("revision", '{"probes":{"e":0,"j":1}}'); });
   for (const u of ["/", "/devops", "/devops/docker", "/devops/systemd-et-paquets", "/systeme/signaux", "/questions", "/jargon", "/parcours", "/ressources", "/hors-ligne"]) {

@@ -821,7 +821,8 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
   .messages ul, .choix, .fiche-grille aside nav { gap: 24px; }
   .choix :is(button, a), .fiche-grille aside a { font-weight: 550; }
   .choix a, .nuage a { color: var(--accent); }
-  .messages li [aria-pressed="true"], .choix [aria-pressed="true"], .fiche-grille aside a[aria-current] { color: var(--accent); }
+  .messages li button[aria-pressed="true"], .choix [aria-pressed="true"], .fiche-grille aside a[aria-current] { color: var(--accent); }
+  .quiz-pas .icone { background: none; }
   .messages li [aria-pressed="true"] span { color: var(--discret); }
   :is(.messages li button, .choix button, .fiche-grille aside a, .editeur-liste button)::after { content: ""; position: absolute; inset: auto 0 2px; height: 3px; border-radius: 3px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1); }
   :is(.messages li, .choix, .editeur-liste) [aria-pressed="true"]::after, .fiche-grille aside a[aria-current]::after { transform: none; }
