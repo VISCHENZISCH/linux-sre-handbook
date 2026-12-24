@@ -48,7 +48,7 @@ Un signal peut encore arriver entre le test et `sleep`, et n'être vu qu'une sec
 
 Si l'arrêt prend toujours le délai complet, le signal n'arrive pas à ton programme. La cause habituelle est la forme shell de `CMD` :
 
-```dockerfile
+```dockerfile Dockerfile
 # Le shell peut rester PID 1 et ne pas transmettre le signal
 CMD node server.js
 

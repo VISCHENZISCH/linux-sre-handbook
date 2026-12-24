@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Copier } from "@/components/Copier";
 import { lireFiche } from "@/lib/contenu";
 import { domaines, fichesDe, getDomaine } from "@/lib/domaines";
 import { questions } from "@/lib/questions";
@@ -30,9 +29,10 @@ export default async function PageFiche(p: P) {
   const qs = questions.filter((q) => q.d === d.id && q.fiche === f.slug);
   return (
     <>
-      <div className={"ouverture fine"}>
+      <div className="lecture" aria-hidden="true" />
+      <div className="ouverture fine">
         <div className="cadre">
-          <Link className="retour" href={`/${d.id}`}>{d.nom}</Link>
+          <nav className="fil" aria-label="Fil d'Ariane"><Link href="/">Accueil</Link><Link href={`/${d.id}`}>{d.nom}</Link></nav>
           <h1>{f.titre}</h1><p>{f.resume}</p>
           <p className="note">{minutes} minutes de lecture, <a href="#sources">{refs.length} {refs.length > 1 ? "sources" : "source"}</a></p>
         </div>
@@ -41,7 +41,6 @@ export default async function PageFiche(p: P) {
         <aside><nav aria-label="Sommaire"><strong>Dans cette fiche</strong>{sommaire.map((s) => <a key={s.id} href={`#${s.id}`}>{s.titre}</a>)}</nav></aside>
         <div>
           <article className="prose fiche" dangerouslySetInnerHTML={{ __html: html }} />
-          <Copier key={f.slug} />
           {qs.length > 0 && (
             <section className="liees"><h2>On pourrait te demander</h2><ul className="questions-courtes">
               {qs.map((q) => <li key={q.id}><Link href={`/questions#${q.id}`} dangerouslySetInnerHTML={{ __html: marked.parseInline(q.q, { async: false }) }} /></li>)}

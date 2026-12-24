@@ -15,7 +15,7 @@ terraform apply plan.bin
 
 Le mot à chercher dans le plan est **`must be replaced`**. Sur une base de données, il veut dire destruction puis création.
 
-```hcl
+```hcl main.tf
 lifecycle {
   prevent_destroy = true
 }
@@ -25,7 +25,7 @@ lifecycle {
 
 Terraform garde un fichier d'état qui contient tes secrets en clair. Jamais dans Git.
 
-```hcl
+```hcl backend.tf
 terraform {
   required_version = ">= 1.11"
   backend "s3" {
@@ -42,7 +42,7 @@ terraform {
 
 ## Ansible : décrire, pas exécuter
 
-```yaml
+```yaml playbook.yml
 - hosts: web
   become: true
   tasks:

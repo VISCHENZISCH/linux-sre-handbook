@@ -19,7 +19,7 @@ kubectl get events -n prod --sort-by=.lastTimestamp
 
 ## Un Deployment raisonnable
 
-```yaml
+```yaml deployment.yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:

@@ -10,7 +10,7 @@ const titreFiche = (u: string) => { const [d, s] = u.split("/"); const f = fiche
 export default function Page() {
   return (
     <>
-      <div className="ouverture fine"><div className="cadre"><h1>Par où commencer</h1><p>Avance quand tu sais <em>faire</em>, pas quand tu as fini de lire. Chaque étape te dit à quoi le reconnaître.</p>
+      <div className="ouverture fine"><div className="cadre"><h1>Parcours</h1><p>Avance quand tu sais <em>faire</em>, pas quand tu as fini de lire. Chaque étape te dit à quoi le reconnaître.</p>
         <nav className="choix" aria-label="Parcours">{domaines.map((d) => <a key={d.id} href={`#${d.id}`}>{d.nom}</a>)}</nav></div></div>
       <div className="cadre section">
         {domaines.map((d) => (

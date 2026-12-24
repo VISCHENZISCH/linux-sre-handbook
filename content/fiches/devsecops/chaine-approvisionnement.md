@@ -15,7 +15,7 @@ Ton application contient quelques milliers de lignes à toi et des centaines de 
 
 Un tag peut être déplacé. Une empreinte, non.
 
-```yaml
+```yaml .github/workflows/ci.yml
 # Fragile : le tag peut pointer demain vers un autre code
 - uses: actions/checkout@v5
 

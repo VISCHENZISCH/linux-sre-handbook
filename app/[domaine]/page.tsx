@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { marked } from "marked";
-import { Rendu } from "@/components/Rendu";
+import { Carte } from "@/components/Carte";
+import { Photo } from "@/components/Photo";
 import { domaines, fichesDe, getDomaine } from "@/lib/domaines";
 import { ancre, jargon } from "@/lib/jargon";
 import { questions } from "@/lib/questions";
@@ -23,17 +24,16 @@ export default async function PageDomaine({ params }: P) {
   const mesures = [[fichesDe(d).length, "fiches"], [qs.length, "questions"], [sourcesDe(d.id).length, "sources"]] as const;
   return (
     <>
-      <section className="ouverture large">
-        <div className="cadre ouverture-grille">
-          <div><h1>{d.nom}</h1><p>{d.intro}</p><ul className="mesures">{mesures.map(([n, t]) => <li key={t} className="chiffre">{n}<span>{t}</span></li>)}</ul></div>
-          <Rendu nom={d.objet} sizes="(max-width: 900px) 90vw, 640px" />
-        </div>
+      <section className="cadre tete">
+        <nav className="fil" aria-label="Fil d'Ariane"><Link href="/">Accueil</Link></nav>
+        <div className="tete-ligne"><h1>{d.nom}</h1><div><p>{d.intro}</p><ul className="mesures">{mesures.map(([n, t]) => <li key={t}><strong>{n}</strong> {t}</li>)}</ul></div></div>
+        <div className="tete-image" data-parallaxe><Photo nom={d.id === "devops" ? "baie" : d.photo} sizes="(max-width: 1280px) 100vw, 1240px" priorite /></div>
       </section>
       <div className="cadre section">
         {d.groupes.map((g) => (
-          <section key={g.titre} className="groupe">
+          <section key={g.titre} className="bloc">
             <h2>{g.titre}</h2>
-            <ul className="rangs">{g.fiches.map((f) => <li key={f.slug}><Link href={`/${d.id}/${f.slug}`}><strong>{f.titre}</strong><span>{f.resume}</span></Link></li>)}</ul>
+            <ul className="cartes">{g.fiches.map((f) => <Carte key={f.slug} lien={`/${d.id}/${f.slug}`} titre={f.titre} texte={f.resume} />)}</ul>
           </section>
         ))}
         <section className="groupe">

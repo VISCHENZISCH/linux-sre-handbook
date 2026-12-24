@@ -12,7 +12,7 @@ docker system df             # où est passé mon disque ?
 
 ## Un Dockerfile qu'on peut mettre en production
 
-```dockerfile
+```dockerfile Dockerfile
 FROM node:24-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./

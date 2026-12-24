@@ -14,7 +14,7 @@ Ne le confonds pas avec :
 
 Sigma est aux journaux ce que YARA est aux fichiers : un format commun, converti ensuite vers ton SIEM.
 
-```yaml
+```yaml office-powershell.yml
 title: PowerShell lancé par une application Office
 status: experimental
 logsource:

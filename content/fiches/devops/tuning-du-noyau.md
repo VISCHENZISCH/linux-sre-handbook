@@ -11,7 +11,7 @@ ls /proc/<pid>/fd | wc -l
 
 Pour un service systemd, `/etc/security/limits.conf` n'a pas d'effet. Il faut l'écrire dans l'unité :
 
-```ini
+```ini webapp.service
 [Service]
 LimitNOFILE=65536
 ```

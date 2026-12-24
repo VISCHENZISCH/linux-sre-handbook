@@ -4,29 +4,29 @@ import { useState } from "react";
 import { erreurs } from "@/lib/erreurs";
 import { BoutonRecherche } from "./Recherche";
 
-export function Diagnostic() {
+export function Diagnostic({ commandes }: { commandes: { html: string; editeur: string }[] }) {
   const [i, setI] = useState(0);
   const e = erreurs[i];
   return (
-    <>
-      <div className="plaque plaque-gauche">
-        <h2>Ce que tu vois</h2>
+    <div className="diagnostic">
+      <div className="messages">
         <ul>
           {erreurs.map((x, n) => (
             <li key={x.nom}><button aria-pressed={n === i} onClick={() => setI(n)}><strong>{x.nom}</strong><span>{x.ou}</span></button></li>
           ))}
         </ul>
-        <BoutonRecherche className="autre">Une autre erreur ? Cherche-la</BoutonRecherche>
+        <BoutonRecherche className="autre">Une autre erreur ? Cherche-la</BoutonRecherche>
       </div>
-      <svg className="fleche" viewBox="0 0 90 40" aria-hidden="true"><path d="M2 20H84M66 4L84 20L66 36" /></svg>
-      <div className="plaque plaque-droite" aria-live="polite">
-        <h2>Ce qui se passe</h2>
-        <p className="sens">{e.sens}</p>
-        <ul className="causes">{e.causes.map((c) => <li key={c}>{c}</li>)}</ul>
-        <p className="dabord">Tape d'abord</p>
-        <pre tabIndex={0}><code>{e.cmd}</code></pre>
-        <Link href={e.lien}>Lire « {e.fiche} »</Link>
+      <div className="resultat" aria-live="polite">
+        <div key={e.nom} className="arrive">
+          <p className="sens">{e.sens}</p>
+          <h3>Causes fréquentes</h3>
+          <ul className="causes">{e.causes.map((c) => <li key={c}>{c}</li>)}</ul>
+          <h3>À taper en premier</h3>
+          <figure className={`code ${commandes[i].editeur}`}><figcaption><span>Terminal</span><button type="button" className="copier">Copier</button></figcaption><pre tabIndex={0}><code dangerouslySetInnerHTML={{ __html: commandes[i].html }} /></pre></figure>
+          <Link href={e.lien}>Lire la fiche {e.fiche}</Link>
+        </div>
       </div>
-    </>
+    </div>
   );
 }

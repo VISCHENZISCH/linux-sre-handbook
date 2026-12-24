@@ -20,8 +20,7 @@ git push --force --all
 
 ## Empêcher la fuite
 
-```yaml
-# .pre-commit-config.yaml
+```yaml .pre-commit-config.yaml
 repos:
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.24.2
@@ -43,7 +42,7 @@ Active aussi la *push protection* de GitHub : elle refuse le push avant que le s
 
 **OIDC est le meilleur choix pour le CI** : le pipeline échange un jeton signé contre des identifiants valables quelques minutes. Il n'y a plus de clé longue durée à voler.
 
-```yaml
+```yaml .github/workflows/deploy.yml
 permissions:
   id-token: write   # autorise la demande du jeton OIDC
   contents: read

@@ -1,9 +1,9 @@
-import type { Objet } from "@/components/Rendu";
+import type { Sujet } from "@/components/Photo";
 
 export type DomaineId = "devops" | "devsecops" | "soc" | "systeme";
 export type Fiche = { slug: string; titre: string; resume: string; mots?: string };
 export type Domaine = {
-  id: DomaineId; nom: string; accroche: string; intro: string; objet: Objet;
+  id: DomaineId; nom: string; accroche: string; intro: string; photo: Sujet;
   groupes: { titre: string; fiches: Fiche[] }[];
 };
 
@@ -11,7 +11,7 @@ export const domaines: Domaine[] = [
   {
     id: "devops", nom: "DevOps et SRE", accroche: "Livrer le vendredi sans trembler.",
     intro: "Prendre un serveur en main, automatiser ce qui t'agace, et savoir quoi faire quand ça tombe.",
-    objet: "boucle",
+    photo: "cables",
     groupes: [
       { titre: "Prendre un serveur en main", fiches: [
         { slug: "types-de-serveurs", titre: "Types de serveurs", resume: "Web, base de données, proxy, DNS : les rôles et leurs ports.", mots: "nginx haproxy postgres bind samba" },
@@ -40,7 +40,7 @@ export const domaines: Domaine[] = [
   {
     id: "devsecops", nom: "DevSecOps", accroche: "Trouver la faille avant les autres.",
     intro: "Mettre les bons contrôles au bon endroit, sans que l'équipe finisse par les désactiver.",
-    objet: "cadenas",
+    photo: "cadenas",
     groupes: [
       { titre: "Dans le code et le pipeline", fiches: [
         { slug: "pipeline-securise", titre: "Pipeline sécurisé", resume: "SAST, SCA, DAST : quel outil, à quelle étape.", mots: "shift left semgrep trivy cve cvss epss kev" },
@@ -56,7 +56,7 @@ export const domaines: Domaine[] = [
   {
     id: "soc", nom: "SOC Analyst", accroche: "Mille alertes, une seule vraie.",
     intro: "Lire une alerte, remonter le fil, décider vite et l'écrire clairement.",
-    objet: "radar",
+    photo: "poste",
     groupes: [
       { titre: "Surveiller et détecter", fiches: [
         { slug: "metier-et-triage", titre: "Métier et triage", resume: "Les niveaux N1 à N3 et la méthode pour trier une alerte.", mots: "faux positif escalade" },
@@ -73,7 +73,7 @@ export const domaines: Domaine[] = [
   {
     id: "systeme", nom: "Programmation système", accroche: "Ce qui se passe sous ton code.",
     intro: "Processus, mémoire, signaux, sockets. Expliqués avec du C que tu peux compiler chez toi.",
-    objet: "puce",
+    photo: "carte",
     groupes: [
       { titre: "Processus et mémoire", fiches: [
         { slug: "processus-fork-exec", titre: "Processus, fork et exec", resume: "Créer un processus, éviter les zombies, lire les codes de sortie.", mots: "wait exit code 137 139 127 pid" },

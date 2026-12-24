@@ -27,7 +27,7 @@ docker run -d \
 
 ## Dans Kubernetes
 
-```yaml
+```yaml deployment.yaml
 securityContext:
   runAsNonRoot: true
   runAsUser: 10001
@@ -50,7 +50,7 @@ kubectl label namespace prod \
 
 Sans NetworkPolicy, tous les pods peuvent se parler. Commence par tout refuser, puis ouvre flux par flux. Ton CNI doit prendre en charge les NetworkPolicies, sinon la règle est ignorée sans message.
 
-```yaml
+```yaml network-policy.yaml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:

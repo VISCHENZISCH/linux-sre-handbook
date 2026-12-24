@@ -2,8 +2,7 @@ Une application lancée dans un `screen` finit par mourir un dimanche. Un servic
 
 ## Un service correct
 
-```ini
-# /etc/systemd/system/webapp.service
+```ini /etc/systemd/system/webapp.service
 [Unit]
 Description=Webapp
 After=network-online.target

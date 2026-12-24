@@ -1,0 +1,70 @@
+{
+ "name": "vim",
+ "type": "dark",
+ "colors": {
+  "editor.background": "#000000",
+  "editor.foreground": "#e4e4e4"
+ },
+ "tokenColors": [
+  {
+   "scope": "comment, punctuation.definition.comment",
+   "settings": {
+    "foreground": "#80a0ff"
+   }
+  },
+  {
+   "scope": "constant, string, punctuation.definition.string, constant.numeric",
+   "settings": {
+    "foreground": "#ffa0a0"
+   }
+  },
+  {
+   "scope": "constant.character.escape, constant.other.placeholder",
+   "settings": {
+    "foreground": "#ffa500"
+   }
+  },
+  {
+   "scope": "keyword.control, keyword.operator.word, keyword.operator.sizeof, keyword.other",
+   "settings": {
+    "foreground": "#ffff60"
+   }
+  },
+  {
+   "scope": "storage, storage.type, storage.modifier, support.type, entity.name.type",
+   "settings": {
+    "foreground": "#60ff60"
+   }
+  },
+  {
+   "scope": "keyword.control.directive, meta.preprocessor keyword.control, punctuation.definition.directive, entity.name.function.preprocessor",
+   "settings": {
+    "foreground": "#ff80ff"
+   }
+  },
+  {
+   "scope": "meta.preprocessor.include string, meta.preprocessor.include punctuation.definition.string",
+   "settings": {
+    "foreground": "#ffa0a0"
+   }
+  },
+  {
+   "scope": "variable.other.normal.shell, variable.other.special.shell, punctuation.definition.variable.shell, variable.parameter.positional",
+   "settings": {
+    "foreground": "#40ffff"
+   }
+  },
+  {
+   "scope": "source.shell entity.name.function.call, source.shell entity.name.command, source.shell support.function.builtin, source.shell keyword.operator",
+   "settings": {
+    "foreground": "#ffff60"
+   }
+  },
+  {
+   "scope": "source.shell constant.other.option",
+   "settings": {
+    "foreground": "#ffa500"
+   }
+  }
+ ]
+}
