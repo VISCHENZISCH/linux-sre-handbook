@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 // L'adresse publique. Vercel la fournit au build ; SITE_URL la remplace si tu utilises un autre domaine.
-const hote = process.env.SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://linux-sre-handbook.vercel.app");
+const hote = process.env.SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://openbook-view.vercel.app");
 export const site = hote.replace(/\/$/, "");
 export const depot = "https://github.com/VISCHENZISCH/linux-sre-handbook";
 
