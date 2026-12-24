@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { marked } from "marked";
+import { Donnees } from "@/components/Donnees";
+import { pageMeta, site } from "@/lib/site";
 import { Diagnostic } from "@/components/Diagnostic";
 import { Quiz } from "@/components/Quiz";
 import { Editeur } from "@/components/Editeur";
@@ -20,12 +23,16 @@ import { sources } from "@/lib/sources";
 const mots = ["XY problem", "Blast radius", "Harness", "Footgun", "Toil", "Nit", "Prompt injection"];
 const editeurs: [string, Logo?][] = [["Google SRE", "google"], ["Noyau Linux", "linux"], ["OWASP", "owasp"], ["Kubernetes", "kubernetes"], ["Docker", "docker"], ["Microsoft Learn", "microsoft"], ["Anthropic", "anthropic"], ["MITRE"], ["NIST"]];
 
+const titre = "OpenBook : DevOps, DevSecOps, SOC et système";
+export const metadata: Metadata = { ...pageMeta(titre, "Fiches courtes, questions d'entretien et jargon expliqué pour le DevOps, le DevSecOps, le SOC et la programmation système.", "/"), title: { absolute: titre } };
+
 export default function Accueil() {
   const cartes = questions.map((q) => ({ id: q.id, d: q.d, q: marked.parseInline(q.q, { async: false }), html: markdown(q.r, q.d) }));
   const fichiers = configs.map((c) => ({ nom: c.nom, note: c.note, titre: c.titre, logo: c.logo, lien: `/${c.fiche}`, html: lireConfig(c.fiche, c.nom) }));
   const nbFiches = domaines.reduce((n, d) => n + fichesDe(d).length, 0);
   return (
     <>
+      <Donnees d={{ "@type": "WebSite", name: "OpenBook", url: site, inLanguage: "fr" }} />
       <section className="accueil">
         <div className="cadre">
           <h1><span>Explorer</span> <span>&amp;&nbsp;Apprendre</span></h1>

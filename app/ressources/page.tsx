@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import ressources from "@/lib/ressources.json";
 import { themes, type Theme } from "@/lib/jargon";
 import { sources, sourcesDe } from "@/lib/sources";
@@ -11,7 +12,7 @@ function LogoSource({ url }: { url: string }) {
   return logo ? <LogoTech nom={logo} petit /> : null;
 }
 
-export const metadata: Metadata = { title: "Sources et ressources", description: "Les pages de référence d'OpenBook, domaine par domaine, et de quoi pratiquer." };
+export const metadata: Metadata = pageMeta("Sources et ressources", "Les pages de référence d'OpenBook, domaine par domaine, et de quoi pratiquer.", "/ressources");
 const ordre: Theme[] = ["devops", "devsecops", "soc", "systeme", "ia", "culture"];
 
 export default function Page() {

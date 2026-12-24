@@ -4,9 +4,12 @@ import { notFound } from "next/navigation";
 import { lireFiche } from "@/lib/contenu";
 import { domaines, fichesDe, getDomaine } from "@/lib/domaines";
 import { questions } from "@/lib/questions";
+import { pageMeta, site } from "@/lib/site";
+import { Donnees } from "@/components/Donnees";
 import { parFiche, sources } from "@/lib/sources";
 import { marked } from "marked";
 import { LogosTech, LogoTech } from "@/components/LogoTech";
+import { BoutonLue } from "@/components/Lecture";
 import { Sommaire } from "@/components/Sommaire";
 import { logoAdresse, logosFiche } from "@/lib/logos";
 
@@ -21,8 +24,8 @@ async function trouver({ params }: P) {
   return { d, f: liste[i], avant: liste[i - 1], apres: liste[i + 1] };
 }
 export async function generateMetadata(p: P): Promise<Metadata> {
-  const { f } = await trouver(p);
-  return { title: f.titre, description: f.resume };
+  const { d, f } = await trouver(p);
+  return pageMeta(f.titre, f.resume, `/${d.id}/${f.slug}`, "article");
 }
 
 export default async function PageFiche(p: P) {
@@ -32,6 +35,10 @@ export default async function PageFiche(p: P) {
   const qs = questions.filter((q) => q.d === d.id && q.fiche === f.slug);
   return (
     <>
+      <Donnees d={{ "@graph": [
+        { "@type": "TechArticle", headline: f.titre, description: f.resume, inLanguage: "fr", url: `${site}/${d.id}/${f.slug}`, image: `${site}/${d.id}/${f.slug}/opengraph-image`, timeRequired: `PT${minutes}M`, citation: refs.map((r) => r.url), publisher: { "@type": "Organization", name: "OpenBook", url: site } },
+        { "@type": "BreadcrumbList", itemListElement: [["Accueil", ""], [d.nom, `/${d.id}`], [f.titre, `/${d.id}/${f.slug}`]].map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: site + u })) },
+      ] }} />
       <div className="lecture" aria-hidden="true" />
       <div className="ouverture fine">
         <div className="cadre">
@@ -45,6 +52,7 @@ export default async function PageFiche(p: P) {
         <aside><Sommaire parties={sommaire} /></aside>
         <div>
           <article className="prose fiche" dangerouslySetInnerHTML={{ __html: html }} />
+          <BoutonLue cle={`${d.id}/${f.slug}`} />
           {qs.length > 0 && (
             <section className="liees"><h2>On pourrait te demander</h2><ul className="questions-courtes">
               {qs.map((q) => <li key={q.id}><Link href={`/questions#${q.id}`} dangerouslySetInnerHTML={{ __html: marked.parseInline(q.q, { async: false }) }} /></li>)}

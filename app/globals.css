@@ -384,6 +384,25 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
 .etapes p { margin-top: 6px; max-width: 66ch; }
 .etapes .nuage { margin-top: 12px; }
 
+/* Progression */
+.bouton.lire { display: inline-flex; align-items: center; gap: 9px; margin-top: 36px; }
+.lire svg, .lue svg { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.lue { display: inline-block; margin-left: 8px; vertical-align: -4px; line-height: 0; }
+.nuage .lue { margin-left: 0; }
+.avancee { margin-top: 12px; color: var(--discret); }
+.avancee progress { display: block; margin-bottom: 8px; }
+.qr-bas { flex-wrap: wrap; gap: 10px 12px; }
+.qr-bas a { margin-left: 8px; }
+.qr-bas [aria-pressed="true"], .qr-bas [aria-pressed="true"]:hover { background: var(--plein); color: var(--sur-plein); }
+.echeance, .reviser p { color: var(--discret); }
+
+/* Correction d'un exercice */
+.prose details { border-block: 1px solid var(--ligne); }
+.prose summary { padding: 13px 0; color: var(--accent); font-weight: 650; cursor: pointer; }
+.prose details[open] summary { margin-bottom: 4px; }
+.prose details > * + * { margin-top: 14px; }
+.prose details > :last-child { margin-bottom: 20px; }
+
 /* Recherche */
 .recherche { width: min(700px, 100% - 24px); margin: 9vh auto auto; padding: 0; border: 0; border-radius: var(--r); background: var(--fond); color: var(--encre); box-shadow: var(--ombre); }
 .recherche[open] { animation: monte 0.18s ease-out; }

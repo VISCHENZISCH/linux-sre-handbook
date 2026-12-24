@@ -16,3 +16,6 @@ export const Logo = ({ className }: { className?: string }) => (
     </g>
   </svg>
 );
+
+// Le même dessin en texte, pour les images de partage
+export const svgLogo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -38 886 210"><g transform="translate(-17 -68) scale(0.287)"><path fill="#08693a" d="${couverture}"/><path fill="#12944f" d="${pages}"/></g><g transform="translate(267 0)"><path fill="#151515" d="${open}"/><path fill="#12944f" d="${book}"/></g></svg>`;

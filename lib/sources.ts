@@ -10,6 +10,7 @@ export const parFiche: Record<string, string[]> = {
   ],
   "devops/identifier-un-serveur": [
     "ss",
+    "ps",
     "systemd-service"
   ],
   "devops/ressources-et-logs": [
@@ -19,6 +20,7 @@ export const parFiche: Record<string, string[]> = {
   ],
   "devops/systemd-et-paquets": [
     "systemd-service",
+    "systemd-unit",
     "systemd-exec"
   ],
   "devops/reseau-et-stockage": [
@@ -41,6 +43,7 @@ export const parFiche: Record<string, string[]> = {
   "devops/tuning-du-noyau": [
     "sysctl-vm",
     "sysctl-fs",
+    "listen",
     "systemd-exec"
   ],
   "devops/maintenance-et-sauvegardes": [

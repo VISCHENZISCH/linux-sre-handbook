@@ -8,6 +8,13 @@ const anciennes: Record<string, string> = {
   kubernetes: "/devops/kubernetes", reference: "/questions", ressources: "/ressources",
 };
 
+// Les scripts sont encore limités page par page : voir outils/csp.mjs
+const dev = process.env.NODE_ENV === "development";
+const csp = [
+  "default-src 'self'", `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`, "style-src 'self' 'unsafe-inline'", "img-src 'self' data:",
+  `connect-src 'self'${dev ? " ws:" : ""}`, "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'",
+].join("; ");
+
 const config: NextConfig = {
   poweredByHeader: false,
   turbopack: { root: __dirname },
@@ -18,9 +25,12 @@ const config: NextConfig = {
     ]);
   },
   async headers() {
-    return [{ source: "/photos/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] }, { source: "/(.*)", headers: [
+    return [{ source: "/(photos|logos)/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] }, { source: "/(.*)", headers: [
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "X-Frame-Options", value: "DENY" },
+      { key: "Content-Security-Policy", value: csp },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()" },
+      { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
     ] }];
   },

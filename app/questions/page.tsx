@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import { ListeQuestions } from "@/components/ListeQuestions";
 import { markdown } from "@/lib/contenu";
 import { questions } from "@/lib/questions";
 import { marked } from "marked";
 
-export const metadata: Metadata = { title: "Questions d'entretien", description: "Les questions qui reviennent en entretien DevOps, DevSecOps, SOC et programmation système, avec leurs réponses." };
+export const metadata: Metadata = pageMeta("Questions d'entretien", "Les questions qui reviennent en entretien DevOps, DevSecOps, SOC et programmation système, avec leurs réponses.", "/questions");
 
 export default function Page() {
   return (

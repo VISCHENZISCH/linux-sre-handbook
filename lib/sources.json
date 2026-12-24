@@ -718,5 +718,23 @@
   "org": "Google",
   "note": "D'où vient l'usage de « Nit ».",
   "url": "https://google.github.io/eng-practices/review/reviewer/comments.html"
+ },
+ "systemd-unit": {
+  "titre": "systemd.unit(5)",
+  "org": "man7.org",
+  "note": "Ordre, dépendances et limite de redémarrages.",
+  "url": "https://man7.org/linux/man-pages/man5/systemd.unit.5.html"
+ },
+ "listen": {
+  "titre": "listen(2)",
+  "org": "man7.org",
+  "note": "La file des connexions en attente et somaxconn.",
+  "url": "https://man7.org/linux/man-pages/man2/listen.2.html"
+ },
+ "ps": {
+  "titre": "ps(1)",
+  "org": "man7.org",
+  "note": "Toutes les colonnes et les états d'un processus.",
+  "url": "https://man7.org/linux/man-pages/man1/ps.1.html"
  }
 }
