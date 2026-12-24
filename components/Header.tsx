@@ -1,9 +1,9 @@
 "use client";
+import { Loupe } from "./ChampFiltre";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { domaines } from "@/lib/domaines";
-import { BarreMobile } from "./BarreMobile";
 import { Logo } from "./Logo";
 import { MenuDomaines } from "./MenuDomaines";
 import { BoutonRecherche, Recherche } from "./Recherche";
@@ -15,7 +15,7 @@ export function Header() {
   const [menu, setMenu] = useState(false);
   const deroulant = useRef<HTMLDetailsElement>(null);
   const fermer = () => { setMenu(false); if (deroulant.current) deroulant.current.open = false; };
-  // Au doigt, « Domaines » ouvre le panneau en plein écran, entre l'en-tête et la barre du bas.
+  // Sur mobile, le menu déplie tout d'un coup sous l'en-tête : domaines, technologies et pages.
   const basculer = () => {
     if (menu) return fermer();
     if (deroulant.current) deroulant.current.open = true;
@@ -36,14 +36,13 @@ export function Header() {
   }, []);
   useEffect(() => {
     const touche = (e: KeyboardEvent) => e.key === "Escape" && fermer();
-    const clic = (e: MouseEvent) => { const c = e.target as Element; if (deroulant.current && !deroulant.current.contains(c) && !c.closest(".barre")) fermer(); };
+    const clic = (e: MouseEvent) => { const c = e.target as Element; if (deroulant.current && !deroulant.current.contains(c) && !c.closest(".burger")) fermer(); };
     addEventListener("keydown", touche);
     addEventListener("click", clic);
     return () => { removeEventListener("keydown", touche); removeEventListener("click", clic); };
   }, []);
   const ici = (u: string) => chemin === u || chemin.startsWith(u + "/");
   return (
-    <>
     <header className="entete">
       <div className="cadre entete-ligne">
         <Link href="/" aria-label="OpenBook, accueil"><Logo className="logo" /></Link>
@@ -55,12 +54,13 @@ export function Header() {
           {liens.map(([u, t]) => <Link key={u} href={u} aria-current={ici(u) ? "page" : undefined}>{t}</Link>)}
         </nav>
         <div className="outils">
-          <BoutonRecherche className="bouton petit loupe" label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg><span>Rechercher</span></BoutonRecherche>
+          <BoutonRecherche className="bouton petit loupe" label="Rechercher"><Loupe /><span>Rechercher</span></BoutonRecherche>
+          <button type="button" className="icone burger" aria-label={menu ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={menu} aria-controls="menu" onClick={basculer}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={menu ? "M7 7l10 10M17 7 7 17" : "M5.6 7.2h0M10.2 7.2h8.4M5.6 12h0M10.2 12h8.4M5.6 16.8h0M10.2 16.8h8.4"} /></svg>
+          </button>
         </div>
       </div>
       <Recherche />
     </header>
-    <BarreMobile chemin={chemin} ici={ici} menu={menu} dansDomaine={ici("/ressources") || domaines.some((d) => ici(`/${d.id}`))} onDomaines={basculer} onLien={fermer} />
-    </>
   );
 }

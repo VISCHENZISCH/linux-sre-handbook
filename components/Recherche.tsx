@@ -102,7 +102,7 @@ export function Recherche() {
       <div className="recherche-corps">
         <ChampRecherche q={q} setQ={setQ} auto onQuitter={fermer} />
         {!q.trim() && <p className="vide">Essaie « 137 », « phishing », « deadlock » ou « MCP ».</p>}
-        <button type="button" className="fermer" onClick={fermer}>Fermer</button>
+        <button type="button" className="fermer" aria-label="Fermer" onClick={fermer}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg><span>Fermer</span></button>
       </div>
     </dialog>
   );

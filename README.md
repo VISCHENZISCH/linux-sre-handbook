@@ -53,7 +53,6 @@ Pour afficher un nom de fichier au-dessus d'un bloc de code, écris-le après le
 - `public/photos/` : images d'ambiance originales, de 640 à 1920 px de large
 - `outils/photos/` : scènes Blender qui ont produit ces images
 - `components/Reseaux.tsx` : liens LinkedIn, GitHub et WhatsApp du pied de page
-- `components/BarreMobile.tsx` : navigation du bas sur téléphone et tablette
 - `components/Sommaire.tsx` : sommaire d'une fiche, qui marque la partie en cours de lecture
 - `components/ListeRefs.tsx` : longues listes de liens, repliées sur téléphone
 - `app/manifest.ts` : nom et icônes quand on ajoute le site à l'écran d'accueil

@@ -1,4 +1,5 @@
-export const Loupe = () => <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="10.5" r="6.5" /><path d="m15.2 15.6 3.6 4.6" /></svg>;
+// Anneau épais et manche droit, d'une seule couleur.
+export const Loupe = () => <svg className="trait-epais" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.8" cy="9.8" r="7.4" /><path d="m14.6 14.6 7.4 7.4" /></svg>;
 
 // Le champ reste collé en haut sur mobile : si on filtre au milieu de la liste, on revient à son début.
 const remonter = (champ: HTMLElement) => { const s = champ.closest(".section"); if (s && s.getBoundingClientRect().top < -80) s.scrollIntoView({ behavior: "instant" }); };

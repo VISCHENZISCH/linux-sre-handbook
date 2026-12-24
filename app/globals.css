@@ -126,7 +126,7 @@ code, pre, kbd { font-variant-ligatures: none; font-family: var(--f-code), monos
 .icone { width: 40px; height: 40px; display: grid; place-items: center; background: none; border: 0; border-radius: var(--r-petit); }
 .icone:hover { background: var(--survol); }
 .icone svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.barre, .bouton.deplier, .loupe svg { display: none; }
+.burger, .bouton.deplier, .loupe svg { display: none; }
 
 .bouton { display: inline-block; background: var(--plein); color: var(--sur-plein); border: 0; border-radius: var(--r-petit); padding: 13px 22px; font-weight: 650; line-height: 1.4; text-decoration: none; transition: background 0.15s; }
 .bouton:hover { background: var(--plein-survol); }
@@ -150,6 +150,7 @@ code, pre, kbd { font-variant-ligatures: none; font-family: var(--f-code), monos
 .champ input::placeholder { color: #5c5c5c; opacity: 1; }
 .champ input::-webkit-search-cancel-button { display: none; }
 .champ-loupe { position: absolute; inset: 0 0 0 auto; width: 58px; display: grid; place-items: center; border: 0; border-radius: var(--r-petit); background: var(--plein); color: var(--sur-plein); cursor: pointer; transition: background 0.2s; }
+svg.trait-epais :is(circle, path) { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: butt; }
 .champ-loupe:hover { background: var(--plein-survol); }
 .champ-loupe:focus-visible { outline-offset: -6px; outline-color: currentColor; }
 .champ svg { width: 25px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
@@ -410,6 +411,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
 .recherche-corps { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 18px; padding: 20px; }
 .recherche-corps > .champ { max-width: none; }
 .recherche-corps > .fermer { grid-area: 1 / 2; min-height: 44px; padding: 9px 16px; }
+.fermer svg { display: none; }
 .recherche-corps > .resultats, .recherche-corps > .vide { grid-column: 1 / -1; margin-top: 16px; }
 .recherche-corps ul { max-height: 58vh; }
 .recherche-accueil { position: relative; }
@@ -535,43 +537,47 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
   .jargon dt { font-size: 1.12rem; }
 
   .recherche { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; }
-  .recherche-corps { padding: 14px; }
+  .recherche-corps { padding: 14px; column-gap: 8px; }
+  /* Une croix au lieu du mot : la place va au champ */
+  .recherche-corps > .fermer { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: none; }
+  .recherche-corps > .fermer:active { background: var(--survol); }
+  .fermer span { display: none; }
+  .fermer svg { display: block; width: 25px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
   .recherche-corps ul { max-height: calc(100dvh - 100px); padding-bottom: env(safe-area-inset-bottom); }
   .resultats a { min-height: 56px; }
   .pied-grille { padding-bottom: 40px; }
 }
 
-/* Mobile : navigation sous le pouce, en-tête qui s'efface, filtres et sommaire toujours à portée */
+/* Mobile : menu déroulant sous l'en-tête, en-tête qui s'efface, filtres et sommaire toujours à portée */
 @media (max-width: 1000px) {
-  :root { --barre: calc(60px + env(safe-area-inset-bottom)); }
-  html { scroll-padding: calc(var(--entete) + 20px) 0 calc(var(--barre) + 12px); -webkit-tap-highlight-color: transparent; }
+  html { scroll-padding: calc(var(--entete) + 20px) 0 16px; -webkit-tap-highlight-color: transparent; }
   html:has(.fiche-grille) { scroll-padding-top: calc(var(--entete) + 72px); }
   html:has(.nav.ouvert) { overflow: hidden; }
+  /* Toucher à côté du menu le ferme, sans activer ce qui se trouve dessous */
+  html:has(.nav.ouvert) :is(main, .pied) { pointer-events: none; }
   html[data-descend]:not(:has(.entete :focus-visible, .nav.ouvert)) { --haut: 0px; }
-  body { padding-bottom: var(--barre); }
+  /* Rond plein, trois points et trois barres */
+  .burger, .burger:hover { display: grid; padding: 0; background: var(--plein); color: var(--sur-plein); border-radius: 50%; }
+  .burger svg { width: 92%; stroke-width: 2.7; }
+  .burger:active { background: var(--plein-survol); }
   a, button, summary, label, input { touch-action: manipulation; }
   .entete { top: calc(var(--haut) - var(--entete)); transition: top 0.24s ease-out; }
   .lecture { transition: top 0.24s ease-out; }
   html[data-descend] .entete { border-color: transparent; }
 
-  .barre { position: fixed; z-index: 30; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); height: var(--barre); padding: 0 max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px, env(safe-area-inset-left)); background: var(--fond); border-top: 1px solid var(--ligne); }
-  .barre :is(a, button) { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0; background: none; border: 0; color: var(--discret); font-size: 0.8rem; font-weight: 550; line-height: 1.2; text-decoration: none; }
-  .barre svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .barre .ici { color: var(--accent); font-weight: 700; }
-  .barre .ici::before { content: ""; position: absolute; top: -1px; width: 36px; height: 3px; background: var(--accent); }
-  .barre :is(a, button):active { background: var(--survol); }
-  .barre :focus-visible { outline-offset: -4px; }
-
-  /* « Domaines » ouvre ce panneau entre l'en-tête et la barre ; les autres pages sont déjà dans la barre */
-  .nav.ouvert { display: block; position: absolute; inset: 100% 0 auto; height: calc(100dvh - var(--entete) - var(--barre)); overflow-y: auto; overscroll-behavior: contain; background: var(--fond); }
-  .nav.ouvert > a, .nav summary, .panneau-plus h2, .panneau-plus a:not(.suivre) { display: none; }
+  /* Le menu : domaines et technologies sur deux colonnes, puis les pages */
+  .nav.ouvert { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; position: absolute; inset: 100% 0 auto; max-height: calc(100dvh - var(--entete)); overflow-y: auto; overscroll-behavior: contain; padding: 14px 20px calc(16px + env(safe-area-inset-bottom)); background: var(--fond); border-bottom: 1px solid var(--ligne); box-shadow: 0 18px 30px -12px rgb(0 0 0 / 0.28); }
+  .nav.ouvert .deroulant { grid-column: 1 / -1; }
+  .nav.ouvert > a { padding: 9px 0; border-radius: 0; }
+  .nav summary, .panneau .panneau-plus, .panneau .panneau-cadre, .panneau-domaines small { display: none; }
   .panneau { position: static; max-height: none; overflow: visible; border: 0; box-shadow: none; }
-  .panneau > .cadre { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 20px 28px; }
-  .panneau h2 { margin-bottom: 4px; }
-  .panneau section:nth-child(2) { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
-  .panneau section:nth-child(2) h2 { grid-column: 1 / -1; }
-  .panneau .suivre { margin-top: 0; }
-  .panneau a:active { background: var(--survol); }
+  .panneau > .cadre { width: 100%; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-block: 0 12px; margin-bottom: 6px; border-bottom: 1px solid var(--ligne); }
+  .panneau section { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  .panneau h2 { grid-column: 1 / -1; margin-bottom: 2px; font-size: 1rem; color: var(--discret); }
+  .panneau a, .panneau-domaines a { align-items: center; gap: 10px; min-height: 42px; padding: 5px 0; line-height: 1.25; }
+  .panneau-domaines strong { font-size: 1rem; }
+  .panneau .tech { width: 26px; height: 26px; }
+  .nav.ouvert a:active { background: var(--survol); }
 
   /* Le champ de filtre reste en haut pendant qu'on parcourt la liste */
   .filtres { display: contents; }
@@ -598,8 +604,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
   :is(.bouton, .choix button, .choix a, .nuage a, .theme):active { filter: brightness(0.9); }
 }
 @media (max-width: 1000px) and (max-height: 480px) {
-  :root { --barre: calc(46px + env(safe-area-inset-bottom)); --entete: 56px; }
-  .barre :is(a, button) { flex-direction: row; gap: 8px; font-size: 0.9rem; }
+  :root { --entete: 54px; }
   .logo { width: 180px; }
 }
 @media (max-width: 600px) {
@@ -643,8 +648,111 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
   .code pre { padding: 14px; gap: 14px; font-size: 0.86rem; }
   .code figcaption { padding-left: 14px; }
 }
+
+/* Téléphone : tout est plus petit, pour voir davantage d'un coup d'œil */
+@media (max-width: 600px) {
+  :root { --entete: 62px; }
+  html { font-size: 91%; }
+  html:has(.fiche-grille) { scroll-padding-top: calc(var(--entete) + 60px); }
+  .cadre { width: calc(100% - 32px); }
+  .volets, .choix, .messages ul, .fiche-grille aside nav { margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
+  .nav.ouvert { padding-inline: 16px; }
+
+  .logo { width: min(190px, 100vw - 142px); }
+  .pied .logo { width: 200px; }
+  .icone, .loupe, .copier { width: 40px; height: 40px; }
+  .loupe { width: 44px; height: 44px; }
+  .loupe svg { width: 23px; }
+  .outils { gap: 6px; }
+  .burger { width: 40px; height: 40px; }
+  .copier { width: 36px; height: 36px; }
+  .copier svg, .ico-terminal { width: 17px; }
+  .bouton { padding: 9px 16px; }
+  .quiz-actions .bouton { min-height: 40px; }
+  .choix :is(button, a), .nuage a, .fiche-grille aside a, .editeur-liste button { min-height: 36px; padding: 6px 12px; }
+  .choix, .messages ul, .fiche-grille aside nav, .nuage { gap: 6px; }
+  .reseaux a, .theme { min-height: 38px; padding-block: 6px; }
+  .reseaux svg, .theme svg { width: 19px; height: 19px; }
+
+  /* 16px réels : en dessous, iOS zoome sur le champ */
+  .champ { height: 42px; }
+  .champ input { font-size: 16px; padding: 0 56px 0 13px; }
+  .champ-loupe { width: 46px; }
+  .champ svg { width: 23px; }
+  .filtres > * + * { margin-top: 10px; }
+  .filtres > :last-child { margin-bottom: 18px; }
+  input[type="checkbox"] { width: 18px; height: 18px; vertical-align: -4px; }
+  .progres label { min-height: 36px; }
+
+  .tech { width: 34px; height: 34px; }
+  .tech.petit { width: 21px; height: 21px; }
+  .techs { gap: 10px; }
+  .ouverture .techs { margin-top: 12px; }
+  .source-logo { width: 21px; }
+
+  h1 { font-size: 1.95rem; }
+  .accueil h1 { font-size: 2.2rem; }
+  .tete h1 { font-size: 2.2rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.12rem; }
+  .section { padding-block: 30px; }
+  .sans-haut { padding-top: 0; }
+  .accueil { padding: 20px 0 14px; }
+  .accueil-ligne { gap: 14px; margin-top: 12px; }
+  .accueil-ligne p, .tete p, .ouverture p { font-size: 1.08rem; }
+  .ouverture { padding: 18px 0 20px; }
+  .ouverture p { margin-top: 8px; }
+  .ouverture .choix { margin-top: 16px; }
+  .chapeau { margin: 6px 0 18px; }
+  .tete { padding-top: 16px; }
+  .tete-image { height: 56vw; margin-top: 18px; }
+
+  .volets { gap: 10px; margin-top: 18px; }
+  .volet:nth-child(n) { flex-basis: 84vw; }
+  .volet-image { height: 56vw; }
+  .volet-texte { padding-top: 9px; }
+  .volet h2 { font-size: 1.1rem; }
+
+  .carte.carte { grid-template-columns: 30px minmax(0, 1fr) 8px; gap: 1px 13px; padding: 10px 2px 11px 24px; }
+  .carte .tech { width: 30px; height: 30px; }
+  .carte p { font-size: 0.97rem; line-height: 1.4; }
+  .carte::after { width: 7px; height: 7px; }
+  .cartes { margin-top: 14px; }
+  .bloc + .bloc { margin-top: 28px; }
+  .refs > li, .jargon > div { padding: 11px 0 12px 24px; }
+  .refs a > span { margin-top: 1px; }
+  .groupe { padding-block: 24px; }
+  .qr summary { padding-block: 12px; font-size: 1.08rem; }
+  .qr summary small { font-size: 0.95rem; }
+  .etapes li { padding: 0 0 24px 44px; }
+  .etapes li::before { width: 28px; height: 28px; font-size: 0.97rem; }
+  .etapes li:not(:last-child)::after { left: 13px; top: 32px; }
+
+  .messages li button { min-height: 48px; padding: 6px 12px; }
+  .resultat, .quiz { padding: 15px; }
+  .quiz .choix { margin-inline: -15px; padding-inline: 15px; }
+  .sens { font-size: 1.15rem; }
+  .quiz-texte { margin-top: 16px; }
+  .quiz-texte h3 { font-size: 1.22rem; }
+  .quiz-actions { gap: 6px 20px; margin-top: 16px; }
+
+  .fiche > p:first-child { font-size: 1.12rem; }
+  .fiche-grille > div { padding-top: 20px; }
+  .fiche-grille { padding-bottom: 50px; }
+  .fiche-grille aside nav { padding-block: 6px; }
+  .prose h2 { font-size: 1.38rem; margin-top: 30px; }
+  .prose > * + * { margin-top: 13px; }
+  .prose > h2 { margin-top: 30px; }
+  .bouton.lire { margin-top: 26px; }
+  .liees, .sources { margin-top: 32px; padding-top: 20px; }
+  .code pre { padding: 11px 12px; font-size: 0.87rem; }
+  .code figcaption { padding-left: 12px; font-size: 0.87rem; }
+  .table code { font-size: 0.86em !important; }
+  :is(.qr-bas, .liees, .sources li, .suite, .lignes dt, .resultat) a, .quiz-actions > a, .preuves > a { min-height: 36px; }
+  .questions-courtes a, .pied nav a { padding-block: 7px; }
+  .pied-grille { gap: 22px 20px; padding-block: 30px; }
+}
 @media (max-width: 359px) {
-  .barre :is(a, button) { font-size: 0.72rem; }
   .table code { overflow-wrap: anywhere !important; }
 }
 

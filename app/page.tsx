@@ -43,7 +43,7 @@ export default function Accueil() {
           <ul className="volets">
             {domaines.map((d) => (
               <li key={d.id} className="volet">
-                <div className="volet-image" data-parallaxe><Photo nom={d.photo} sizes="(max-width: 1000px) 50vw, 800px" priorite /></div>
+                <div className="volet-image" data-parallaxe><Photo nom={d.photo} sizes="(max-width: 600px) 84vw, (max-width: 1000px) 420px, 800px" priorite /></div>
                 <div className="volet-texte"><h2><Link href={`/${d.id}`}>{d.nom}</Link></h2><span>{fichesDe(d).length} fiches</span><p>{d.accroche}</p></div>
               </li>
             ))}
