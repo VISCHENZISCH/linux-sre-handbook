@@ -44,7 +44,7 @@ export default function Accueil() {
             {domaines.map((d) => (
               <li key={d.id} className="volet">
                 <div className="volet-image" data-parallaxe><Photo nom={d.photo} sizes="(max-width: 600px) 84vw, (max-width: 1000px) 420px, 800px" priorite /></div>
-                <div className="volet-texte"><h2><Link href={`/${d.id}`}>{d.nom}</Link></h2><span>{fichesDe(d).length} fiches</span><p>{d.accroche}</p></div>
+                <div className="volet-texte voile"><h2><Link href={`/${d.id}`}>{d.nom}</Link></h2><span>{fichesDe(d).length} fiches</span><p>{d.accroche}</p></div>
               </li>
             ))}
           </ul>
@@ -82,16 +82,15 @@ export default function Accueil() {
 
       <section className="fond-gris">
         <div className="cadre section duo egal">
-          <Photo nom="livre" sizes="(max-width: 900px) 92vw, 580px" />
-          <div>
-            <h2>Tu pars de zéro ?</h2>
-            <p className="chapeau">Suis un parcours. Tu passes à l'étape suivante quand tu sais faire, pas quand tu as fini de lire.</p>
-            <ul className="chemins">
-              {domaines.map((d) => (
-                <li key={d.id}><Link href={`/parcours#${d.id}`}><strong>{d.nom}</strong><span>{parcours[d.id].length} étapes, en commençant par « {parcours[d.id][0].t} »</span></Link></li>
-              ))}
-            </ul>
+          <div className="affiche">
+            <Photo nom="livre" sizes="(max-width: 1000px) 95vw, 590px" />
+            <div className="voile"><h2>Tu pars de zéro ?</h2><p>Suis un parcours. Tu passes à l'étape suivante quand tu sais faire, pas quand tu as fini de lire.</p></div>
           </div>
+          <ul className="chemins">
+            {domaines.map((d) => (
+              <li key={d.id}><Link href={`/parcours#${d.id}`}><strong>{d.nom}</strong><span>{parcours[d.id].length} étapes, en commençant par «&nbsp;{parcours[d.id][0].t}&nbsp;»</span></Link></li>
+            ))}
+          </ul>
         </div>
       </section>
 
