@@ -21,13 +21,6 @@ export function Header() {
     addEventListener("click", clic);
     return () => { removeEventListener("keydown", touche); removeEventListener("click", clic); };
   }, []);
-  const theme = () => {
-    const r = document.documentElement;
-    const changer = () => { r.dataset.theme = suivant; };
-    const suivant = r.dataset.theme === "dark" ? "light" : "dark";
-    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(changer); else changer();
-    try { localStorage.setItem("theme", suivant); } catch {}
-  };
   const ici = (u: string) => chemin === u || chemin.startsWith(u + "/");
   return (
     <header className="entete">
@@ -41,9 +34,6 @@ export function Header() {
           {liens.map(([u, t]) => <Link key={u} href={u} aria-current={ici(u) ? "page" : undefined}>{t}</Link>)}
         </nav>
         <div className="outils">
-          <button className="icone" aria-label="Changer de thème" onClick={theme}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" /></svg>
-          </button>
           <BoutonRecherche className="bouton petit loupe" label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg><span>Rechercher</span></BoutonRecherche>
           <button className="icone burger" aria-label="Menu" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}>
             <svg viewBox="0 0 24 24" aria-hidden="true">{menu ? <path d="M5 5l14 14M19 5 5 19" /> : <path d="M3 8h18M3 16h18" />}</svg>
