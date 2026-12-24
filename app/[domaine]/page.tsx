@@ -26,11 +26,11 @@ export default async function PageDomaine({ params }: P) {
   const mesures = [[fichesDe(d).length, "fiches"], [qs.length, "questions"], [sourcesDe(d.id).length, "sources"]] as const;
   return (
     <>
-      <section className="cadre tete">
+      <section className={`tete filigrane ${d.id}`}><div className="cadre">
         <nav className="fil" aria-label="Fil d'Ariane"><Link href="/">Accueil</Link></nav>
         <div className="tete-ligne"><h1>{d.nom}</h1><div><p>{d.intro}</p><ul className="mesures">{mesures.map(([n, t]) => <li key={t}><strong>{n}</strong> {t}</li>)}<CompteLues cles={fichesDe(d).map((f) => `${d.id}/${f.slug}`)} /></ul></div></div>
-        <div className="tete-image" data-parallaxe><Photo nom={d.id === "devops" ? "baie" : d.photo} sizes="(max-width: 1280px) 100vw, 1240px" priorite /></div>
-      </section>
+        <div className="tete-image" data-parallaxe><Photo nom={d.photo} sizes="(max-width: 1280px) 100vw, 1240px" priorite /></div>
+      </div></section>
       <div className="cadre section">
         {d.groupes.map((g) => (
           <section key={g.titre} className="bloc">

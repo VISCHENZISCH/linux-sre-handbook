@@ -15,14 +15,16 @@
   --ombre: 0 8px 24px rgb(0 0 0 / 0.14);
   --second: #e2e2e2;
   --second-survol: #d3d3d3;
-  --contour: 0 0 0 1px rgb(0 0 0 / 0.08);
-  --champ-ombre: 0 14px 30px -10px rgb(0 0 0 / 0.38), 0 1px 5px rgb(0 0 0 / 0.14);
   --verre: linear-gradient(160deg, #ffffff, #f7f7f7);
   --verre-bord: inset 0 0 0 1px rgb(0 0 0 / 0.07), inset 0 2px 0 #ffffff;
   --verre-ombre: 0 1px 2px rgb(0 0 0 / 0.05), 0 4px 14px rgb(0 0 0 / 0.06);
   --verre-survol: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 22px rgb(0 0 0 / 0.1);
   --entete: 74px;
   --haut: var(--entete); /* hauteur visible de l'en-tête : 0 quand il s'efface sur mobile */
+  --champ-verre: rgb(12 50 32 / 0.1);
+  --onde-fond: #e6e8e7;
+  --onde-trait: #fbfcfb;
+  --onde-veine: #cfd4d1;
   --r: 6px;
   --r-petit: 4px;
   color-scheme: light;
@@ -40,11 +42,13 @@
   --plein: #6fd6a0;
   --plein-survol: #94e3b9;
   --sur-plein: #0d1f16;
+  --champ-verre: rgb(255 255 255 / 0.14);
+  --onde-fond: #232328;
+  --onde-trait: #46464e;
+  --onde-veine: #34343b;
   --ombre: 0 8px 28px rgb(0 0 0 / 0.55);
   --second: #35353c;
   --second-survol: #45454e;
-  --contour: 0 0 0 1px rgb(255 255 255 / 0.08);
-  --champ-ombre: 0 14px 30px -10px rgb(0 0 0 / 0.75), 0 2px 8px rgb(0 0 0 / 0.35);
   --verre: linear-gradient(160deg, rgb(255 255 255 / 0.085), rgb(255 255 255 / 0.04));
   --verre-bord: inset 0 1px 0 rgb(255 255 255 / 0.1), inset 0 0 0 1px rgb(255 255 255 / 0.045);
   --verre-ombre: 0 1px 2px rgb(0 0 0 / 0.2), 0 4px 14px rgb(0 0 0 / 0.18);
@@ -78,8 +82,8 @@ code, pre, kbd { font-variant-ligatures: none; font-family: var(--f-code), monos
 .evitement:focus { left: 12px; top: 12px; z-index: 50; background: var(--fond); padding: 8px 14px; }
 .photo { display: block; overflow: hidden; background: var(--gris); }
 .photo img { width: 100%; height: 100%; object-fit: cover; }
-/* Texte posé sur une photo : le voile suit la hauteur du texte et se fond au-dessus. À 0,62 le blanc reste lisible même sur une page blanche. */
-.voile { z-index: 1; align-self: end; padding: 60px 18px 16px; border-radius: 0 0 var(--r) var(--r); color: #ffffff; background: linear-gradient(to top, rgb(8 12 10 / 0.8), rgb(8 12 10 / 0.62) calc(100% - 60px), transparent); }
+/* Texte posé sur une photo : le voile suit la hauteur du texte et se fond au-dessus. À 0,68 le blanc reste lisible même sur une page blanche. */
+.voile { z-index: 1; align-self: end; padding: 60px 18px 16px; border-radius: 0 0 var(--r) var(--r); color: #ffffff; background: linear-gradient(to top, rgb(8 12 10 / 0.82), rgb(8 12 10 / 0.68) calc(100% - 60px), transparent); }
 .volet, .affiche { display: grid; grid-template-columns: minmax(0, 1fr); border-radius: var(--r); background: #101412; }
 :is(.volet, .affiche) > * { grid-area: 1 / 1; }
 
@@ -143,17 +147,33 @@ code, pre, kbd { font-variant-ligatures: none; font-family: var(--f-code), monos
 
 /* Accueil : un titre large, une recherche, puis quatre volets qui s'ouvrent */
 .accueil { padding: clamp(28px, 3.4vw, 48px) 0 clamp(20px, 2.5vw, 36px); }
+/* Filigrane en deux calques (outils/photos/filigranes.py) : les vagues organiques et les tirets, puis les sinusoïdes, la colline claire et les logos. Tout s'efface vers le bas. */
+.filigrane { position: relative; z-index: 1; background: linear-gradient(var(--onde-fond) 60%, var(--fond)); }
+.filigrane::before, .filigrane::after { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; background: var(--onde-trait); mask: url("./filigranes/accueil.svg") top center / 2400px auto no-repeat, linear-gradient(#000 60%, transparent); mask-composite: intersect; }
+:root:not([data-theme="dark"]) .filigrane { --champ-verre: rgb(255 255 255 / 0.6); }
+.filigrane::after { background: var(--onde-veine); mask-image: url("./filigranes/fond.svg"), linear-gradient(#000 60%, transparent); }
+/* Un halo flou, de la couleur du fond, derrière chaque texte seulement : les mots sont nets, le dessin reste intact autour */
+.filigrane :is(h1, .accueil-ligne > p, .tete-ligne p, .mesures, .fil a) { position: relative; width: fit-content; }
+.filigrane :is(h1, .accueil-ligne > p, .tete-ligne p, .mesures, .fil a)::before { content: ""; position: absolute; inset: -4px -12px; z-index: -1; border-radius: 16px; background: var(--onde-fond); opacity: 0.92; filter: blur(9px); pointer-events: none; }
+/* Titre sur deux lignes : sans cela, sa boîte et son halo prendraient toute la largeur et couvriraient le logo */
+@media (max-width: 600px), (min-width: 1001px) { .filigrane.systeme h1 { width: min-content; } }
+@media (max-width: 600px) { .filigrane .tete-ligne .mesures::before { content: none; } }
+.filigrane.devops::before { mask-image: url("./filigranes/devops.svg"), linear-gradient(#000 60%, transparent); }
+.filigrane.devsecops::before { mask-image: url("./filigranes/devsecops.svg"), linear-gradient(#000 60%, transparent); }
+.filigrane.soc::before { mask-image: url("./filigranes/soc.svg"), linear-gradient(#000 60%, transparent); }
+.filigrane.systeme::before { mask-image: url("./filigranes/systeme.svg"), linear-gradient(#000 60%, transparent); }
 .accueil h1 { font-size: clamp(2.15rem, min(4.6vw, 11vh), 4rem); font-weight: 850; line-height: 0.95; letter-spacing: -0.045em; text-wrap: wrap; margin-left: -0.05em; }
 .accueil h1 span { display: inline-block; }
 .accueil-ligne { position: relative; z-index: 5; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 20px 56px; align-items: center; margin-top: clamp(18px, 2vw, 28px); }
 .accueil-ligne p { font-size: 1.2rem; line-height: 1.5; color: var(--discret); max-width: 50ch; }
 /* La même barre partout, recherche et filtres */
-.champ { position: relative; display: block; width: 100%; max-width: 440px; height: 50px; border-radius: var(--r-petit); background: #ffffff; color: #151515; overflow: hidden; box-shadow: var(--contour), var(--champ-ombre); transition: box-shadow 0.2s; }
-.champ:focus-within { box-shadow: 0 0 0 3px var(--accent), var(--champ-ombre); }
-.champ input { width: 100%; height: 100%; padding: 0 70px 0 16px; border: 0; background: none; color-scheme: light; font-size: 1.05rem; outline: 0; appearance: none; text-overflow: ellipsis; }
+/* Deux blocs côte à côte dans un contour de verre : une bande translucide de 4 px, sans trait ni ombre */
+.champ { position: relative; display: flex; width: 100%; max-width: 440px; height: 56px; padding: 4px; border-radius: 8px; background: var(--champ-verre); backdrop-filter: blur(8px); color: #151515; transition: box-shadow 0.2s; }
+.champ:focus-within { box-shadow: 0 0 0 2px var(--accent); }
+.champ input { flex: 1; min-width: 0; height: 100%; padding: 0 14px 0 16px; border: 0; border-radius: 5px 0 0 5px; background: #ffffff; color-scheme: light; font-size: 1.05rem; outline: 0; appearance: none; text-overflow: ellipsis; }
 .champ input::placeholder { color: #5c5c5c; opacity: 1; }
 .champ input::-webkit-search-cancel-button { display: none; }
-.champ-loupe { position: absolute; inset: 0 0 0 auto; width: 58px; display: grid; place-items: center; border: 0; border-radius: var(--r-petit); background: var(--plein); color: var(--sur-plein); cursor: pointer; transition: background 0.2s; }
+.champ-loupe { flex: none; width: 58px; height: 100%; padding: 0; display: grid; place-items: center; border: 0; border-radius: 0 5px 5px 0; background: var(--plein); color: var(--sur-plein); cursor: pointer; transition: background 0.2s; }
 svg.trait-epais :is(circle, path) { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: butt; }
 .champ-loupe:hover { background: var(--plein-survol); }
 .champ-loupe:focus-visible { outline-offset: -6px; outline-color: currentColor; }
@@ -177,13 +197,14 @@ svg.trait-epais :is(circle, path) { fill: none; stroke: currentColor; stroke-wid
 .volet:first-child p, .volet:is(:hover, :focus-within) p { opacity: 1; transition-delay: 0.2s; }
 .volets:has(.volet:not(:first-child):is(:hover, :focus-within)) .volet:first-child p { opacity: 0; transition-delay: 0s; }
 /* Chaque volet fermé cadre le sujet de sa photo */
-.volet:nth-child(2) .photo { translate: -46% 0; }
-.volet:nth-child(3) .photo { translate: -65% 0; }
+.volet:nth-child(2) .photo { translate: -58% 0; }
+.volet:nth-child(3) .photo { translate: -48% 0; }
 .volet:nth-child(4) .photo { translate: -53% 0; }
 
 /* Page d'un domaine */
 .tete { padding-top: clamp(28px, 3.5vw, 48px); }
 .tete-ligne { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px 56px; align-items: end; }
+@media (min-width: 1001px) { .tete-ligne > div { padding-top: 34px; } } /* la place des logos du filigrane */
 .tete h1 { font-size: clamp(2.5rem, 1.4rem + 4vw, 4.6rem); line-height: 1; letter-spacing: -0.035em; }
 .tete p { font-size: 1.2rem; line-height: 1.5; color: var(--discret); }
 .tete-image { position: relative; height: clamp(200px, 27vw, 350px); margin-top: 32px; overflow: hidden; border-radius: var(--r); background: var(--gris); }
@@ -280,7 +301,15 @@ svg.trait-epais :is(circle, path) { fill: none; stroke: currentColor; stroke-wid
 .duo.egal { grid-template-columns: 1fr 1fr; align-items: center; }
 .affiche .photo { aspect-ratio: 4 / 3; border-radius: var(--r); }
 .affiche p { margin-top: 6px; max-width: 48ch; }
-.duo-titre p { margin: 10px 0 22px; color: var(--discret); }
+/* Carte à fond dessiné : le motif dessous, un voile côté texte, puis le texte. Même vert profond dans les deux thèmes. */
+.affiche-motif { position: relative; isolation: isolate; overflow: hidden; padding: clamp(24px, 3.6vw, 44px); border-radius: var(--r); background: #062a1a; color: #ffffff; }
+.motif { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
+.affiche-motif::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(95deg, #062a1a 20%, rgb(6 42 26 / 0.7) 40%, transparent 62%); }
+.duo > .affiche-motif::before { background: linear-gradient(170deg, #062a1a 34%, rgb(6 42 26 / 0.6) 52%, transparent 72%); }
+.affiche-motif p { max-width: 40ch; margin: 10px 0 24px; }
+.affiche-motif .bouton, .affiche-motif .bouton:hover { background: #ffffff; color: #0d1f16; }
+.affiche-motif .bouton:hover { background: #d9f5e6; }
+.affiche-motif :focus-visible { outline-color: #ffffff; }
 .lignes > div { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding: 14px 0; border-top: 1px solid var(--ligne); }
 .lignes > div:last-child { border-bottom: 1px solid var(--ligne); }
 .lignes dt { font-weight: 650; }
@@ -292,7 +321,7 @@ svg.trait-epais :is(circle, path) { fill: none; stroke: currentColor; stroke-wid
 .chemins strong { display: block; font: 700 1.15rem/1.35 var(--f-titre); }
 .chemins a:hover strong { text-decoration: underline; }
 .chemins span { color: var(--discret); }
-.preuves ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 0 0 20px; font: 700 1.12rem var(--f-titre); color: var(--discret); }
+.preuves ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 24px 0 0; font: 700 1.12rem var(--f-titre); color: var(--discret); }
 .preuves li { display: flex; align-items: center; gap: 9px; }
 
 /* Pages intérieures */
@@ -513,12 +542,15 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
   .autre { margin-left: 0; }
   .resultat { padding: 10px 0 0; }
 
+  .filigrane::before, .filigrane::after { mask-position: calc(100% + 1120px) -20px, 0 0; } /* tablette : le grand logo seul, à droite du texte */
+  .accueil.filigrane::before, .accueil.filigrane::after { mask-position: calc(100% + 1006px) 0, 0 0; }
   /* Ni cadre ni ombre : le contenu se lit d'un trait, et les fonds gris arrivent en fondu */
   .quiz { padding: 0; background: none; box-shadow: none; border-radius: 0; }
   :is(.code, .editeur), :is(.code, .editeur):hover { box-shadow: none; }
   :is(.code, .editeur)::after { content: none; }
   .fond-gris { background: linear-gradient(var(--fond), var(--gris) 140px calc(100% - 140px), var(--fond)); }
   .affiche .photo { aspect-ratio: 16 / 9; }
+  .duo > .affiche-motif::before { background: linear-gradient(95deg, #062a1a 20%, rgb(6 42 26 / 0.7) 40%, transparent 62%); }
 
   .fiche-grille aside strong { display: none; }
   .fiche-grille aside a { flex: none; min-height: 44px; padding: 10px 16px; background: var(--second); border-radius: var(--r-petit); color: var(--encre); }
@@ -574,11 +606,12 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
   /* Le menu : domaines et technologies sur deux colonnes, puis les pages */
   .nav.ouvert { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; position: absolute; inset: 100% 0 auto; max-height: calc(100dvh - var(--entete)); overflow-y: auto; overscroll-behavior: contain; padding: 14px 20px calc(16px + env(safe-area-inset-bottom)); background: var(--fond); border-bottom: 1px solid var(--ligne); box-shadow: 0 18px 30px -12px rgb(0 0 0 / 0.28); }
   .nav.ouvert .deroulant { grid-column: 1 / -1; }
-  /* La recherche passe dans le menu, sur la ligne du premier titre : rien dans la barre ni sur l'accueil */
+  /* La recherche passe dans le menu, après tous les liens : rien dans la barre ni sur l'accueil */
   .loupe, .recherche-accueil { display: none; }
-  .nav.ouvert .menu-recherche { display: block; position: absolute; top: 6px; right: 10px; }
-  .menu-recherche .icone { width: 44px; height: 44px; }
-  .menu-recherche svg { width: 24px; stroke-width: 2.4; }
+  .nav.ouvert .menu-recherche { display: block; grid-column: 1 / -1; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--ligne); }
+  .menu-recherche button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0; background: none; border: 0; font-weight: 550; text-align: left; }
+  .menu-recherche button:active { background: var(--survol); }
+  .menu-recherche svg { width: 22px; }
   .nav.ouvert > a { padding: 9px 0; border-radius: 0; }
   .nav summary, .panneau .panneau-plus, .panneau .panneau-cadre, .panneau-domaines small { display: none; }
   .panneau { position: static; max-height: none; overflow: visible; border: 0; box-shadow: none; }
@@ -594,8 +627,8 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
   .filtres { display: contents; }
   .filtres > * + * { margin-top: 14px; }
   .filtres > :last-child { margin-bottom: 26px; }
-  .filtres .champ { position: sticky; z-index: 10; top: calc(var(--haut) + 10px); max-width: none; box-shadow: var(--contour), var(--champ-ombre), 0 0 0 11px var(--fond); transition: top 0.24s ease-out; }
-  .filtres .champ:focus-within { box-shadow: 0 0 0 3px var(--accent), var(--champ-ombre), 0 0 0 11px var(--fond); }
+  .filtres .champ { position: sticky; z-index: 10; top: calc(var(--haut) + 10px); max-width: none; background: linear-gradient(var(--champ-verre), var(--champ-verre)), var(--fond); box-shadow: 0 0 0 11px var(--fond); /* cache la liste qui défile dessous */ transition: top 0.24s ease-out; }
+  .filtres .champ:focus-within { box-shadow: 0 0 0 2px var(--accent), 0 0 0 11px var(--fond); }
   input[type="checkbox"] { width: 22px; height: 22px; vertical-align: -5px; }
 
   /* Sommaire : une bande collée en haut, la partie lue est marquée */
@@ -685,8 +718,8 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
   .reseaux svg, .theme svg { width: 19px; height: 19px; }
 
   /* 16px réels : en dessous, iOS zoome sur le champ */
-  .champ { height: 42px; }
-  .champ input { font-size: 16px; padding: 0 56px 0 13px; }
+  .champ { height: 50px; }
+  .champ input { font-size: 16px; padding: 0 10px 0 13px; }
   .champ-loupe { width: 46px; }
   .champ svg { width: 23px; }
   .filtres > * + * { margin-top: 10px; }
@@ -708,6 +741,8 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
   .section { padding-block: 30px; }
   .sans-haut { padding-top: 0; }
   .accueil { padding: 20px 0 14px; }
+  .filigrane::before, .filigrane::after { mask-size: 1440px auto, auto; mask-position: calc(100% + 680px) -30px, 0 0; }
+  .accueil.filigrane::before, .accueil.filigrane::after { mask-position: calc(100% + 715px) -30px, 0 0; } /* le titre prend toute la largeur : le logo reste hors du cadre */
   .accueil-ligne { gap: 14px; margin-top: 12px; }
   .accueil-ligne p, .tete p, .ouverture p { font-size: 1.08rem; }
   .ouverture { padding: 18px 0 20px; }
@@ -761,6 +796,12 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
   .questions-courtes a, .pied nav a { padding-block: 7px; }
   .pied-grille { gap: 22px 20px; padding-block: 30px; }
 }
+@media (max-width: 760px) {
+  /* Texte en haut, dessin en bas : le bouton se pose entre les deux */
+  .affiche-motif { padding: 22px 18px 84px; }
+  .affiche-motif.affiche-motif::before { background: linear-gradient(175deg, #062a1a 40%, rgb(6 42 26 / 0.6) 58%, transparent 76%); }
+  .affiche-motif p { margin: 6px 0 16px; }
+}
 @media (max-width: 359px) {
   .table code { overflow-wrap: anywhere !important; }
 }
@@ -773,6 +814,26 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
 @keyframes devoile { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
 @keyframes recule { from { transform: scale(1.14); } }
 @keyframes avance { to { transform: scaleX(1); } }
+/* Mobile et tablette : des onglets en texte, sans fond ni bordure. L'actif est vert, avec un trait court dessous. */
+@media (max-width: 1000px) {
+  .messages li button, .choix :is(button, a), .fiche-grille aside a, .editeur-liste button { position: relative; min-height: 44px; padding: 8px 0 10px; border-radius: 0; }
+  .messages li button, .choix :is(button, a), .fiche-grille aside a, .nuage a { background: none !important; color: var(--discret); }
+  .messages ul, .choix, .fiche-grille aside nav { gap: 24px; }
+  .choix :is(button, a), .fiche-grille aside a { font-weight: 550; }
+  .choix a, .nuage a { color: var(--accent); }
+  .messages li [aria-pressed="true"], .choix [aria-pressed="true"], .fiche-grille aside a[aria-current] { color: var(--accent); }
+  .messages li [aria-pressed="true"] span { color: var(--discret); }
+  :is(.messages li button, .choix button, .fiche-grille aside a, .editeur-liste button)::after { content: ""; position: absolute; inset: auto 0 2px; height: 3px; border-radius: 3px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  :is(.messages li, .choix, .editeur-liste) [aria-pressed="true"]::after, .fiche-grille aside a[aria-current]::after { transform: none; }
+  :is(.messages li button, .choix button, .fiche-grille aside a, .editeur-liste button):focus-visible { outline-offset: -2px; border-radius: var(--r-petit); }
+  /* Le bord droit s'efface : on voit que la liste continue, sans mot coupé net */
+  .messages ul, .choix { padding-right: 52px; mask-image: linear-gradient(90deg, #000 calc(100% - 52px), transparent); }
+  .editeur-liste { gap: 22px; padding: 4px 16px 0; }
+  .editeur-liste button, .editeur-liste button:hover, .editeur-liste [aria-pressed="true"], .editeur-liste [aria-pressed="true"]:hover { background: none; }
+  .editeur-liste [aria-pressed="true"]::after { background: #6fd6a0; }
+  .nuage { gap: 2px 20px; }
+  .nuage a { min-height: 40px; padding: 6px 0; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .accueil h1 span { animation: leve 0.8s cubic-bezier(0.2, 0.8, 0.1, 1) backwards; }
   .accueil h1 span + span { animation-delay: 0.1s; }

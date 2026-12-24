@@ -53,7 +53,7 @@ export function Header() {
           </details>
           {liens.map(([u, t]) => <Link key={u} href={u} aria-current={ici(u) ? "page" : undefined}>{t}</Link>)}
           {/* Sur mobile, la seule entrée vers la recherche : elle ferme le menu et ouvre la fenêtre */}
-          <span className="menu-recherche" onClick={fermer}><BoutonRecherche className="icone" label="Rechercher"><Loupe /></BoutonRecherche></span>
+          <span className="menu-recherche" onClick={fermer}><BoutonRecherche><Loupe />Rechercher</BoutonRecherche></span>
         </nav>
         <div className="outils">
           <BoutonRecherche className="bouton petit loupe" label="Rechercher">Rechercher</BoutonRecherche>

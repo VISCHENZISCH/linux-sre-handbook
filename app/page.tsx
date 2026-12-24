@@ -8,6 +8,7 @@ import { Quiz } from "@/components/Quiz";
 import { Editeur } from "@/components/Editeur";
 import { Photo } from "@/components/Photo";
 import { ChampAccueil } from "@/components/ChampAccueil";
+import { Motif } from "@/components/Motif";
 import { colorer } from "@/lib/code";
 import { configs } from "@/lib/configs";
 import { lireConfig, markdown } from "@/lib/contenu";
@@ -33,7 +34,7 @@ export default function Accueil() {
   return (
     <>
       <Donnees d={{ "@type": "WebSite", name: "OpenBook", url: site, inLanguage: "fr" }} />
-      <section className="accueil">
+      <section className="accueil filigrane">
         <div className="cadre">
           <h1><span>Explorer</span> <span>&amp;&nbsp;Apprendre</span></h1>
           <div className="accueil-ligne">
@@ -72,7 +73,7 @@ export default function Accueil() {
       </section>
 
       <section className="cadre section duo sans-haut">
-        <div className="duo-titre"><h2>Le jargon, en une phrase</h2><p>Les mots qu'on n'ose pas demander en réunion.</p><Link className="bouton" href="/jargon">Ouvrir les {jargon.length} mots</Link></div>
+        <div className="affiche-motif"><Motif nom="bulles" /><h2>Le jargon, en une phrase</h2><p>Les mots qu'on n'ose pas demander en réunion.</p><Link className="bouton" href="/jargon">Ouvrir les {jargon.length} mots</Link></div>
         <dl className="lignes">
           {mots.map((m) => jargon.find((j) => j.t === m)!).map((j) => (
             <div key={j.t}><dt><Link href={`/jargon#${ancre(j.t)}`}>{j.t}</Link></dt><dd>{j.d}</dd></div>
@@ -95,9 +96,8 @@ export default function Accueil() {
       </section>
 
       <section className="cadre section preuves">
-        <h2>{Object.keys(sources).length} pages de référence</h2><p className="chapeau">Chaque fiche renvoie aux documents qui la justifient. Ouvre-les pour vérifier ou aller plus loin.</p>
+        <div className="affiche-motif"><Motif nom="pages" /><h2>{Object.keys(sources).length} pages de référence</h2><p>Chaque fiche renvoie aux documents qui la justifient. Ouvre-les pour vérifier ou aller plus loin.</p><Link className="bouton" href="/ressources">Voir toutes les sources</Link></div>
         <ul>{editeurs.map(([e, l]) => <li key={e}>{l && <LogoTech nom={l} petit />}{e}</li>)}</ul>
-        <Link href="/ressources">Voir toutes les sources</Link>
       </section>
     </>
   );
